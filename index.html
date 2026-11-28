@@ -36,7 +36,7 @@ main{max-width:760px;margin:0 auto;padding:0 10px}
 .w.hl{background:var(--hl);border-radius:3px}
 .tap{cursor:pointer;color:var(--ac)!important;text-decoration:underline;padding:6px 4px;display:inline-block}
 .lab.tap{display:block;margin:0}
-.lrow{display:flex;align-items:center;gap:4px;direction:ltr;justify-content:flex-start}
+.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;direction:ltr;justify-content:flex-start}
 .lamp{cursor:pointer;font-size:1.15rem;padding:5px 6px;display:inline-block;filter:grayscale(1);opacity:.35;line-height:1}
 .lamp.on{filter:none;opacity:1;text-shadow:0 0 10px #ffc83d}
 #pop{position:fixed;left:0;right:0;bottom:0;background:var(--card);color:var(--tx);border-top:2px solid var(--ac);
@@ -103,6 +103,13 @@ header{position:relative}
 .wl p{margin:.3em 0;line-height:1.5}
 .wl .fn{color:var(--mu);font-size:.8rem;margin-top:1.4em;border-top:1px solid var(--bd);padding-top:8px}
 .wl a.ct{color:var(--ac);text-decoration:underline;cursor:pointer;padding:8px 0;display:inline-block}
+#cf{position:fixed;inset:0;background:var(--bg);z-index:25;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#cfc{flex:1 1 0;overflow-y:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));line-height:1.55}
+#cfc h3{color:var(--ac);margin:1.1em 0 .1em;font-size:1.05rem}
+#cfc small,.cfn{color:var(--mu)}
+.cfr{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--bd);font-size:1.05rem}
+.cfr input{width:20px;height:20px}
+#cf .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
 #gd{position:fixed;inset:0;background:var(--bg);z-index:25;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #gdc{flex:1 1 0;overflow-y:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));line-height:1.55;-webkit-user-select:text;user-select:text}
 #gdc h3{color:var(--ac);margin:1.1em 0 .3em;font-size:1.05rem}
@@ -117,6 +124,7 @@ header{position:relative}
 <div id="pop"><button class="x" onclick="closePop()" aria-label="Fermer">×</button><div class="o"></div><div class="f"></div><textarea id="ed"></textarea><div id="act"><button id="b1"></button><button id="b2"></button></div><small id="nt">Traduction automatique – à vérifier</small></div>
 <div id="oh"><div class="ohh"><b id="oht"></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="ohHe"></div><div class="ohp" id="ohFr"></div><div id="oha"><button id="oc1"></button><button id="oc2"></button></div><small id="ohn"></small></div>
 <div id="bm"><div class="ohh"><b>Marque-pages</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="bml"></div></div>
+<div id="cf"><div class="ohh"><b>⚙ Mes commentateurs</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="cfc"></div></div>
 <div id="gd"><div class="ohh"><b>Guide rapide · v<span class="gv"></span></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="gdc">
 <h3>📖 Choisir un texte</h3><ul>
 <li><b>Paracha de la semaine</b> : ouvre le bloc du jour (dimanche = 1er, … chabbat = 7e). Les boutons du haut permettent de lire un autre jour.</li>
@@ -128,10 +136,13 @@ header{position:relative}
 <li><b>🇫🇷 / 🇬🇧</b> (en haut à droite) : langue des traductions.</li></ul>
 <h3>🔁 Chnayim mikra ve’ehad targoum</h3><ul>
 <li>Lire deux fois chaque verset, puis une fois son Targoum. Ce bouton (2ᵉ de l’écran principal) ouvre le bloc du jour avec chaque verset affiché deux fois.</li>
-<li>La seconde lecture est « sèche » : sans numéro, sans commentateurs, sans traduction ni appui.</li></ul>
+<li>La seconde lecture est « sèche » : sans numéro, sans commentateurs, sans traduction ni appui.</li>
+<li><b>Marque-page unique</b> : appui long sur le numéro d’un verset (il devient bleu). Un appui long sur un autre verset le déplace ; sur le même verset, il le retire. Il est distinct de la liste des marque-pages.</li>
+<li>Sans marque-page : bloc du jour. Avec marque-page : le bloc de ce verset, ouvert sur ce verset ; les versets précédents restent accessibles en remontant.</li>
+<li>Dans cette activité : seuls Rachi et les traductions sont disponibles (ni autres commentateurs, ni notes, ni corrections).</li></ul>
 <h3>📚 Autres commentateurs</h3><ul>
-<li><b>O.H.</b> Or HaChaïm, <b>RMBN</b> Ramban et <b>T.T.</b> Torah Temimah (quand ils existent), près du numéro. <b>S.H.</b> Siftei Chakhamim et <b>G.A.</b> Gur Aryeh, près de Rachi.</li>
-<li><b>T.T.</b> : chaque entrée donne la citation du Talmud ou du midrach avec sa source, puis la note de l’auteur (Baroukh Halévy Epstein) repérée par une lettre, par exemple [ט].</li>
+<li><b>⚙ Mes commentateurs</b> (écran principal) : choisissez vos favoris, 3 au maximum près du verset (Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah) et 3 près de Rachi (Siftei Chakhamim, Gur Aryeh). Seuls ceux qui existent pour le verset s’affichent.</li>
+<li><b>Torah Temimah</b> : chaque entrée donne la citation du Talmud ou du midrach avec sa source, puis la note de l’auteur (Baroukh Halévy Epstein) repérée par une lettre, par exemple [ט].</li>
 <li>Hébreu en haut, traduction en bas. Un appui sur un mot met en évidence son équivalent approximatif de l’autre côté.</li>
 <li>Retour arrière du téléphone : ferme la fenêtre.</li></ul>
 <h3>✎ Corriger une traduction</h3><ul>
@@ -151,7 +162,21 @@ header{position:relative}
 </div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.3 bêta';
+const VERSION='0.5 bêta';
+const COMM={
+ oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
+ rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
+ ie:{n:'Ibn Ezra',g:'v',t:(b,c)=>'Ibn Ezra on '+b+' '+c},
+ sf:{n:'Sforno',g:'v',t:(b,c)=>'Sforno on '+b+' '+c},
+ ky:{n:'Kli Yakar',g:'v',t:(b,c)=>'Kli Yakar on '+b+' '+c},
+ rb:{n:'Rashbam',g:'v',t:(b,c)=>'Rashbam on '+b+' '+c},
+ ch:{n:'Hizkouni',g:'v',t:(b,c)=>'Chizkuni, '+b+' '+c},
+ bt:{n:'Baal HaTourim',g:'v',t:(b,c)=>'Baal HaTurim on '+b+' '+c},
+ tt:{n:'Torah Temimah',g:'v',t:(b,c)=>'Torah Temimah on Torah, '+b+' '+c},
+ sc:{n:'Siftei Chakhamim',g:'r',t:(b,c)=>'Siftei Chakhamim, '+b+' '+c},
+ ga:{n:'Gur Aryeh',g:'r',t:(b,c)=>'Gur Aryeh on '+b+' '+c}};
+const FAVDEF={v:['oh','rm','tt'],r:['sc','ga']},FAVMAX=3;
+function favs(g){const f=(store().fav||{})[g];return (Array.isArray(f)?f:FAVDEF[g]).filter(k=>COMM[k]&&COMM[k].g==g).slice(0,FAVMAX)}
 let DBL=false;
 const $=s=>document.querySelector(s), API='https://www.sefaria.org/api/';
 const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'];
@@ -179,6 +204,7 @@ function scr(t,sub,o){
 }
 function go(fn,...a){history.pushState({},'');return fn(...a)}
 window.addEventListener('popstate',()=>{
+  if($('#cf').style.display=='flex'){closeCF();return}
   if($('#gd').style.display=='flex'){closeGD();return}
   if($('#bm').style.display=='flex'){closeBM();return}
   if($('#oh').style.display=='flex'){closeOH();return}
@@ -216,14 +242,15 @@ function closeGD(){$('#gd').style.display='none'}
 function showHome(){
   SCREEN='home';scr('Étude de la Torah','',{});
   $('#m').innerHTML='<button class="hb" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
-   +'<button class="hb" onclick="go(openWeek,true)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
+   +'<button class="hb" onclick="go(openDbl)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
    +'<button class="hb" onclick="go(showBooks)">📚 Houmach<small>Les cinq livres et leurs parachiot</small></button>'
+   +'<button class="hb" onclick="openCF()">⚙ Mes commentateurs<small id="cfs"></small></button>'
    +'<button class="hb" onclick="openBM()">🔖 Marque-pages<small id="bmh"></small></button>';
-  wkSub();updBm();
+  wkSub();updBm();updCF();
 }
 function wkSub(){
   const w=$('#wkw');if(w)w.textContent=(WEEK?'Paracha de la semaine : '+parFr(WEEK.item.displayValue.en)+' · ':'')+weekDates();
-  const e2=$('#wk2');if(e2)e2.textContent=WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
+  const e2=$('#wk2'),bd=store().bmd;if(e2)e2.textContent=bd?'📍 Reprise : '+lbl(bd.id)+' · '+parFr(bd.par):WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
   const e=$('#wk');if(!e)return;
   e.textContent=WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
 }
@@ -278,6 +305,25 @@ async function openWeek(d){
   if(!w){fail(new Error(WEEKERR||'Hors connexion'));return}
   return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
 }
+function refHas(r,id){
+  const q=r.match(/^(.+?) (\d+):(\d+)-(?:(\d+):)?(\d+)$/),m=id.match(/^(.+) (\d+):(\d+)$/);
+  if(!q||!m||q[1]!=m[1])return false;
+  const c=+m[2],v=+m[3],c1=+q[2],v1=+q[3],c2=q[4]?+q[4]:c1,v2=+q[5];
+  return (c>c1||(c==c1&&v>=v1))&&(c<c2||(c==c2&&v<=v2));
+}
+async function openDbl(){
+  DBL=true;ISWEEK=true;SCREEN='parasha';scr('Chnayim mikra ve’ehad targoum','Chargement…',{back:true});
+  $('#m').innerHTML='<div id="msg">Chargement…</div>';
+  const b=store().bmd;
+  if(b){try{
+    const n=(await bookNodes(b.id.replace(/ \d+:\d+$/,''))).find(x=>refHas(x.ref,b.id));
+    const i=n&&n.aliyot.length>=7?n.aliyot.findIndex(r=>refHas(r,b.id)):-1;
+    if(i>=0)return startParasha(n.en,n.he,n.ref,n.aliyot,i);
+  }catch(e){}}
+  const w=await loadWeek();
+  if(!w){fail(new Error(WEEKERR||'Hors connexion'));return}
+  return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
+}
 function openList(book,i){
   DBL=false;
   const n=IDX[book][i];ISWEEK=false;CURBOOK=book;
@@ -286,12 +332,12 @@ function openList(book,i){
 }
 function startParasha(en,he,ref,aliyot,day){
   SCREEN='parasha';PAR={displayValue:{en,he:he||''},ref};ALIYOT=aliyot.slice(0,7);cur=day;
-  scr(parFr(en)+(he?' · '+he:''),'',{back:true,days:true,bm:true});
+  scr(parFr(en)+(he?' · '+he:''),'',{back:true,days:true,bm:!DBL});
   drawTabs();return load(day);
 }
 function fail(e){$('#m').innerHTML='<div id="msg">Erreur : '+esc(e.message)+'<br>Vérifiez la connexion internet.<br><br><button onclick="location.reload()">Réessayer</button></div>'}
 function drawTabs(){
-  $('#days').innerHTML=JOURS.map((d,i)=>`<button class="${i==cur?'on ':''}${ISWEEK&&i==TODAY?'today':''}" onclick="load(${i})">${d.slice(0,3)}.<br>${i+1}</button>`).join('');
+  $('#days').innerHTML=JOURS.map((d,i)=>`<button class="${i==cur?'on ':''}${ISWEEK&&!(DBL&&store().bmd)&&i==TODAY?'today':''}" onclick="load(${i})">${d.slice(0,3)}.<br>${i+1}</button>`).join('');
 }
 async function load(i){
   cur=i;drawTabs();closePop();
@@ -301,12 +347,16 @@ async function load(i){
   try{
     const mm=ref.match(/^(.+?) (\d+):(\d+)-(?:(\d+):)?(\d+)$/);
     const book=mm[1],c1=+mm[2],v1=+mm[3],c2=mm[4]?+mm[4]:c1,v2=+mm[5];
+    const bmd=DBL?store().bmd:null,q2=bmd&&bmd.id.match(/^(.+) (\d+):(\d+)$/);
+    const st=q2&&q2[1]==book&&refHas(ref,bmd.id)?[+q2[2],+q2[3]]:null;
+    if(st)$('#sub').textContent+=' · 📍 '+st[0]+':'+st[1];
     const get=async n=>{try{const d=await j(API+'texts/'+encodeURIComponent(n)+'?context=0&commentary=0&pad=0');return [].concat(d.he||[])}catch(e){return []}};
     const getR=async n=>{try{const d=await j(API+'texts/'+encodeURIComponent(n)+'?context=0&commentary=0&pad=0');
       return {he:[].concat(d.he||[]),en:[].concat(d.text||[]),v:d.versionTitle||'Sefaria'}}catch(e){return {he:[],en:[],v:''}}};
+    const FV=DBL?[]:favs('v'),FR=DBL?[]:favs('r'),FAV=[...FV,...FR];
     const out=document.createDocumentFragment();
     for(let c=c1;c<=c2;c++){
-      const [hr,ta,rr,oc,sc,ga,rm,tt]=await Promise.all([getR(book+' '+c),get('Onkelos '+book+' '+c),getR('Rashi on '+book+' '+c),getR('Or HaChaim on '+book+' '+c),getR('Siftei Chakhamim, '+book+' '+c),getR('Gur Aryeh on '+book+' '+c),getR('Ramban on '+book+' '+c),getR('Torah Temimah on Torah, '+book+' '+c)]);
+      const [hr,ta,rr,...cm]=await Promise.all([getR(book+' '+c),get('Onkelos '+book+' '+c),getR('Rashi on '+book+' '+c),...FAV.map(k=>getR(COMM[k].t(book,c)))]);
       const he=hr.he,ra=rr.he,a=c==c1?v1:1,b=c==c2?v2:he.length;
       for(let v=a;v<=b;v++){
         const card=document.createElement('div');card.className='v';let ev=[].concat(hr.en[v-1]||[]).flat(9).map(plain).filter(Boolean).join(' ');
@@ -315,41 +365,26 @@ async function load(i){
         let en=[].concat(rr.en[v-1]||[]).flat(9).map(plain).filter(Boolean).join('\n');
         if((en.match(/[\u05D0-\u05EA]/g)||[]).length>(en.match(/[A-Za-z]/g)||[]).length)en='';
         card.dataset.en=en;card.dataset.env=rr.v;
-        const ohH=[].concat(oc.he[v-1]||[]).flat(9).filter(x=>x&&/[\u05D0-\u05EA]/.test(x));
-        const ohE=[].concat(oc.en[v-1]||[]).flat(9).map(plain).filter(x=>x&&(x.match(/[A-Za-z]/g)||[]).length>(x.match(/[\u05D0-\u05EA]/g)||[]).length);
-        const scHe=[].concat(sc.he[v-1]||[]).flat(9),scEn=[].concat(sc.en[v-1]||[]).flat(9);
-        const sx=scHe.map((h,k)=>[h||'',plain(scEn[k]||'')]).filter(x=>/[\u05D0-\u05EA]/.test(x[0]));
-        card.dataset.sc=JSON.stringify(sx.map(x=>x[0]));
-        card.dataset.scen=JSON.stringify(sx.map(x=>((x[1].match(/[A-Za-z]/g)||[]).length>(x[1].match(/[\u05D0-\u05EA]/g)||[]).length)?x[1]:''));
-        card.dataset.scv=sc.v;
-        const gaHe=[].concat(ga.he[v-1]||[]).flat(9),gaEn=[].concat(ga.en[v-1]||[]).flat(9);
-        const gx=gaHe.map((h,k)=>[h||'',plain(gaEn[k]||'')]).filter(x=>/[\u05D0-\u05EA]/.test(x[0]));
-        card.dataset.ga=JSON.stringify(gx.map(x=>x[0]));
-        card.dataset.gaen=JSON.stringify(gx.map(x=>((x[1].match(/[A-Za-z]/g)||[]).length>(x[1].match(/[\u05D0-\u05EA]/g)||[]).length)?x[1]:''));
-        card.dataset.gav=ga.v;
-        const rmHe=[].concat(rm.he[v-1]||[]).flat(9),rmEn=[].concat(rm.en[v-1]||[]).flat(9);
-        const rx=rmHe.map((h,k)=>[h||'',plain(rmEn[k]||'')]).filter(x=>/[\u05D0-\u05EA]/.test(x[0]));
-        card.dataset.rm=JSON.stringify(rx.map(x=>x[0]));
-        card.dataset.rmen=JSON.stringify(rx.map(x=>((x[1].match(/[A-Za-z]/g)||[]).length>(x[1].match(/[\u05D0-\u05EA]/g)||[]).length)?x[1]:''));
-        card.dataset.rmv=rm.v;
-        const ttH=[].concat(tt.he[v-1]||[]).flat(9).filter(x=>x&&/[\u05D0-\u05EA]/.test(x)).map(ttConv);
-        card.dataset.tt=JSON.stringify(ttH);card.dataset.tten=JSON.stringify(ttH.map(()=>''));card.dataset.ttv=tt.v;
-        card.dataset.oh=JSON.stringify(ohH);card.dataset.ohen=JSON.stringify(ohE);card.dataset.ohv=oc.v;
-        card.innerHTML='<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span><span class="lamp" data-n="nv" title="Ma note sur ce verset">💡</span>'+(card.dataset.oh!='[]'?'<span class="ohb" data-c="oh" title="Or HaChaïm">O.H.</span>':'')+(card.dataset.rm!='[]'?'<span class="ohb" data-c="rm" title="Ramban">RMBN</span>':'')+(card.dataset.tt!='[]'?'<span class="ohb" data-c="tt" title="Torah Temimah">T.T.</span>':'')+'</div>';
+        const hasHe=x=>/[\u05D0-\u05EA]/.test(x),isEn=x=>(x.match(/[A-Za-z]/g)||[]).length>(x.match(/[\u05D0-\u05EA]/g)||[]).length;
+        FAV.forEach((k,ix)=>{
+          const x=cm[ix],H=[].concat(x.he[v-1]||[]).flat(9),E=[].concat(x.en[v-1]||[]).flat(9);
+          if(k=='tt'){const T=H.filter(y=>y&&hasHe(y)).map(ttConv);card.dataset.tt=JSON.stringify(T);card.dataset.tten=JSON.stringify(T.map(()=>''))}
+          else{const X=H.map((h,q)=>[h||'',plain(E[q]||'')]).filter(y=>hasHe(y[0]));card.dataset[k]=JSON.stringify(X.map(y=>y[0]));card.dataset[k+'en']=JSON.stringify(X.map(y=>isEn(y[1])?y[1]:''))}
+          card.dataset[k+'v']=x.v;
+        });
+        const btn=k=>card.dataset[k]&&card.dataset[k]!='[]'?'<span class="ohb" data-c="'+k+'" title="'+COMM[k].n+'">'+COMM[k].n+'</span>':'';
+        card.innerHTML=DBL?'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span></div>':'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span><span class="lamp" data-n="nv" title="Ma note sur ce verset">💡</span>'+FV.map(btn).join('')+'</div>';
         card.append(blk('he','',he[v-1]));
         if(DBL){const d2=document.createElement('div');d2.className='blk he sec';d2.textContent=plain(he[v-1]);card.append(d2)}
         const t=ta[v-1];if(t)card.append(blk('ar','Targoum Onkelos (araméen)',t));
         const r=[].concat(ra[v-1]||[]).flat(9).filter(Boolean);
         if(r.length)card.append(blk('ra','Rachi',r.map(x=>'<p>'+x+'</p>').join('')));
-        {const row=card.querySelector('.ra .lrow');
-          if(row){
-            if(card.dataset.sc!='[]')row.insertAdjacentHTML('beforeend','<span class="ohb" data-c="sc" title="Siftei Chakhamim">S.H.</span>');
-            if(card.dataset.ga!='[]')row.insertAdjacentHTML('beforeend','<span class="ohb" data-c="ga" title="Gur Aryeh">G.A.</span>');
-          }}
+        {const row=DBL?null:card.querySelector('.ra .lrow');if(row)row.insertAdjacentHTML('beforeend',FR.map(btn).join(''))}
         out.append(card);
       }
     }
     $('#m').innerHTML='';$('#m').append(out);window.scrollTo(0,0);updLamps();updBm();
+    if(st){const el=[...document.querySelectorAll('.v')].find(x=>x.dataset.id==bmd.id);if(el)el.scrollIntoView({block:'start'})}
   }catch(e){fail(e)}
 }
 function ttConv(h){
@@ -373,7 +408,7 @@ function plain(h){
 }
 function blk(cls,label,html){
   const d=document.createElement('div');d.className='blk '+cls;
-  if(label)d.innerHTML=cls=='ra'?'<div class="lrow"><span class="lab tap" data-k="ra">'+label+'</span><span class="lamp" data-n="nr" title="Ma note sur Rachi">💡</span></div>':'<span class="lab">'+label+'</span>';
+  if(label)d.innerHTML=cls=='ra'?'<div class="lrow"><span class="lab tap" data-k="ra">'+label+'</span>'+(DBL?'':'<span class="lamp" data-n="nr" title="Ma note sur Rachi">💡</span>')+'</div>':'<span class="lab">'+label+'</span>';
   if(cls=='he')html=(html||'').replace(/[\u0591-\u05AF\u05BD]/g,'');
   const body=new DOMParser().parseFromString('<body>'+(html||''),'text/html').body;
   body.querySelectorAll('sup,i.footnote,script,style,img,iframe').forEach(e=>e.remove());
@@ -437,7 +472,7 @@ function showFr(orig,words,fr,note){
 function closePop(){setAct('none');popId++;$('#pop').style.display='none';document.querySelectorAll('.w.hl').forEach(w=>w.classList.remove('hl'))}
 const wordAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest&&e.closest('.w')};
 let LP=0;
-function pressBM(x,y){const el=document.elementFromPoint(x,y),t=el&&el.closest&&el.closest('.tap,.ohb');if(!t||!t.closest('.v'))return false;LP=Date.now();addBM(t.closest('.v'),t.dataset.k||t.dataset.c);return true}
+function pressBM(x,y){const el=document.elementFromPoint(x,y),t=el&&el.closest&&el.closest('.tap,.ohb');if(!t||!t.closest('.v'))return false;if(DBL&&t.dataset.k!='v')return false;LP=Date.now();if(DBL)setBMD(t.closest('.v'));else addBM(t.closest('.v'),t.dataset.k||t.dataset.c);return true}
 function zone(r){
   const ws=[...document.querySelectorAll('.w')].filter(w=>{const b=w.getBoundingClientRect();
     return b.right>r.l&&b.left<r.r&&b.bottom>r.t&&b.top<r.b&&(Math.min(b.right,r.r)-Math.max(b.left,r.l))*(Math.min(b.bottom,r.b)-Math.max(b.top,r.t))>b.width*b.height*.4});
@@ -486,12 +521,12 @@ function rashi(card){
   const orig=[...b.querySelectorAll('p')].map(p=>p.textContent).join('\n');
   CTX={card,id:card.dataset.id};
   const c=LANG=='fr'&&store()['ra:'+CTX.id];
-  if(c){showFr(orig,ws,c,'Correction personnelle (enregistrée sur cet appareil)');setAct('view-corr')}
+  if(c){showFr(orig,ws,c,'Correction personnelle (enregistrée sur cet appareil)');setAct(DBL?'none':'view-corr')}
   else{
     const en=card.dataset.en;
     if(en)showPop(orig,ws,'Traduction anglaise de Sefaria ('+card.dataset.env+') traduite automatiquement en français – à vérifier',en,'en');
     else showPop(orig,ws,'Pas de traduction anglaise de Rachi sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier');
-    setAct(LANG=='fr'?'view-auto':'none');
+    setAct(LANG=='fr'&&!DBL?'view-auto':'none');
   }
 }
 let NK='';
@@ -569,7 +604,7 @@ function ohRender(){
 }
 async function openOH(card,K){
   if($('#oh').style.display!='flex')history.pushState({},'');
-  K=K||'oh';const NAME={sc:'Siftei Chakhamim',ga:'Gur Aryeh',rm:'Ramban',tt:'Torah Temimah'}[K]||'Or HaChaïm';$('#oha').style.display=LANG=='en'?'none':'flex';
+  K=K||'oh';const NAME=(COMM[K]||{}).n||'Or HaChaïm';$('#oha').style.display=LANG=='en'?'none':'flex';
   clearAl();
   const heL=JSON.parse(card.dataset[K]||'[]'),enL=JSON.parse(card.dataset[K+'en']||'[]');
   const same=enL.length&&enL.length===heL.length;
@@ -674,7 +709,7 @@ const lbl=id=>bookFr(id)+' '+id.match(/\d+:\d+$/)[0];
 const fmtDate=t=>{const d=new Date(t);return d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 let toastT=0;
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2200)}
-const KN={v:'',ra:'Rachi',oh:'Or HaChaïm',sc:'Siftei Chakhamim',ga:'Gur Aryeh',rm:'Ramban',tt:'Torah Temimah'};
+const KN=Object.assign({v:'',ra:'Rachi'},Object.fromEntries(Object.entries(COMM).map(([k,c])=>[k,c.n])));
 const bk=b=>b.id+'|'+(b.k||'v');
 function addBM(card,k){
   if(!card||!PAR)return;k=k||'v';
@@ -683,9 +718,16 @@ function addBM(card,k){
   L.push({id,k,t:Date.now(),par:PAR.displayValue.en});s.bm=L;
   if(put(s)){updBm();toast('Marque-page ajouté : '+lb+' · '+parFr(PAR.displayValue.en));navigator.vibrate&&navigator.vibrate(20)}
 }
+function setBMD(card){
+  if(!card||!PAR)return;
+  const s=store(),id=card.dataset.id;
+  if(s.bmd&&s.bmd.id==id){delete s.bmd;if(put(s)){updBm();toast('Marque-page retiré : '+lbl(id))}return}
+  const mv=!!s.bmd;s.bmd={id,t:Date.now(),par:PAR.displayValue.en};
+  if(put(s)){updBm();toast((mv?'Marque-page déplacé : ':'Marque-page placé : ')+lbl(id)+' · '+parFr(PAR.displayValue.en));navigator.vibrate&&navigator.vibrate(20)}
+}
 function updBm(){
   const L=store().bm||[];$('#bmc').textContent=L.length;const h=$('#bmh');if(h)h.textContent=L.length?L.length+' enregistré'+(L.length>1?'s':''):'Aucun pour le moment';
-  const ids=new Set(L.map(bk));
+  const bd=store().bmd,ids=new Set(DBL?(bd?[bd.id+'|v']:[]):L.map(bk));
   document.querySelectorAll('.v').forEach(c=>c.querySelectorAll('.tap,.ohb').forEach(t=>t.classList.toggle('bm',ids.has(c.dataset.id+'|'+(t.dataset.k||t.dataset.c)))));
 }
 function openBM(){
@@ -739,6 +781,31 @@ document.addEventListener('click',e=>{
     else showPop(b.textContent,ws,'Pas de traduction anglaise sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier')}
   else rashi(card);
 });
+/* ---------- Mes commentateurs (favoris) ---------- */
+let CFS={v:[],r:[]};
+const cfOrder=Object.keys(COMM);
+function cfSummary(){return 'Verset : '+(favs('v').map(k=>COMM[k].n).join(', ')||'aucun')+' · Rachi : '+(favs('r').map(k=>COMM[k].n).join(', ')||'aucun')}
+function updCF(){const e=$('#cfs');if(e)e.textContent=cfSummary()}
+function openCF(){
+  if($('#cf').style.display!='flex')history.pushState({},'');
+  CFS={v:favs('v'),r:favs('r')};drawCF();$('#cf').style.display='flex';
+}
+function closeCF(){$('#cf').style.display='none';updCF()}
+function drawCF(){
+  const sec=(g,t)=>'<h3>'+t+'</h3><small>'+CFS[g].length+' / '+FAVMAX+' choisis</small>'+cfOrder.filter(k=>COMM[k].g==g).map(k=>'<label class="cfr"><input type="checkbox" data-k="'+k+'"'+(CFS[g].includes(k)?' checked':'')+'> '+COMM[k].n+'</label>').join('');
+  $('#cfc').innerHTML=sec('v','Sur le verset')+sec('r','Sur Rachi')
+   +'<p class="cfn">Les commentateurs choisis s’affichent à la place des boutons par défaut, au prochain chargement d’un bloc. Rachi et le Targoum sont toujours présents.</p>';
+  $('#cfc').querySelectorAll('input').forEach(i=>i.onchange=()=>toggleCF(i.dataset.k));
+  updCF();
+}
+function toggleCF(k){
+  const g=COMM[k].g,L=CFS[g];
+  if(L.includes(k))CFS[g]=L.filter(x=>x!=k);
+  else if(L.length>=FAVMAX){toast(FAVMAX+' commentateurs au maximum');drawCF();return}
+  else CFS[g]=L.concat(k).sort((a,b)=>cfOrder.indexOf(a)-cfOrder.indexOf(b));
+  const s=store();s.fav={v:CFS.v,r:CFS.r};put(s);drawCF();
+}
+
 updFl();loadWeek();showWelcome();history.replaceState({},'');
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
