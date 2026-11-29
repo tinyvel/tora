@@ -50,6 +50,14 @@ padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:10;display:no
 #act button{flex:1;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:10px;padding:9px;font-size:.95rem}
 #bk{text-align:center;padding:18px 10px;font-size:.85rem}
 #bk a{color:var(--ac);padding:8px 10px;display:inline-block;text-decoration:underline}
+#nxt{margin:6px 0 14px;display:flex;gap:10px}
+#nxt .hb{flex:1;margin:0;text-align:center;font-size:1rem;padding:14px 8px}
+#days{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);gap:4px;padding:6px 6px;overflow:hidden}
+#days button{flex:1 1 0;min-width:0;padding:4px 2px;font-size:.7rem;border-radius:9px}
+#days button.nv{flex:0 0 34px;width:34px;padding:0;font-size:1rem;line-height:1;height:auto;border:1px solid var(--bd);border-radius:10px;color:var(--tx);
+background:linear-gradient(180deg,var(--card),var(--bg));box-shadow:0 2px 0 var(--bd),0 3px 6px rgba(0,0,0,.25);-webkit-user-select:none;user-select:none}
+#days button.nv:active{transform:translateY(1px);box-shadow:0 1px 0 var(--bd)}
+#days button.nv:disabled{opacity:.3;box-shadow:none}
 #msg{text-align:center;padding:30px 16px;color:var(--mu)}
 
 .ohb{cursor:pointer;font:600 .8rem system-ui,sans-serif;color:var(--ac);text-decoration:underline;padding:8px 6px;display:inline-block;line-height:1}
@@ -117,18 +125,19 @@ header{position:relative}
 #gdc li{margin:.25em 0}
 #gd .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
 </style></head><body>
-<header><button id="back" onclick="history.back()">‹ Retour</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><a id="bmb" onclick="openBM()">🔖 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></header>
+<header><button id="back" onclick="history.back()">‹ Retour</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><div id="lnk"><a id="bmb" onclick="openBM()">🔖 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></div></header>
 <div id="days"></div>
 <main id="m"><div id="msg">Chargement…</div></main>
 <footer id="bk"><a onclick="exportC()">⬇ Sauvegarder mes notes, corrections et marque-pages</a><a onclick="importC()">⬆ Restaurer</a></footer>
 <div id="pop"><button class="x" onclick="closePop()" aria-label="Fermer">×</button><div class="o"></div><div class="f"></div><textarea id="ed"></textarea><div id="act"><button id="b1"></button><button id="b2"></button></div><small id="nt">Traduction automatique – à vérifier</small></div>
 <div id="oh"><div class="ohh"><b id="oht"></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="ohHe"></div><div class="ohp" id="ohFr"></div><div id="oha"><button id="oc1"></button><button id="oc2"></button></div><small id="ohn"></small></div>
 <div id="bm"><div class="ohh"><b>Marque-pages</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="bml"></div></div>
-<div id="cf"><div class="ohh"><b>⚙ Mes commentateurs</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="cfc"></div></div>
+<div id="cf"><div class="ohh"><b>⚙ Commentateurs favoris</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="cfc"></div></div>
 <div id="gd"><div class="ohh"><b>Guide rapide · v<span class="gv"></span></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="gdc">
 <h3>📖 Choisir un texte</h3><ul>
 <li><b>Paracha de la semaine</b> : ouvre le bloc du jour (dimanche = 1er, … chabbat = 7e). Les boutons du haut permettent de lire un autre jour.</li>
-<li><b>Houmach</b> : choisissez un livre, puis une parachat (découpée en 7 blocs).</li></ul>
+<li><b>Houmach</b> : choisissez un livre, puis une parachat (découpée en 7 blocs). Vos commentateurs favoris s’y appliquent aussi.</li>
+<li><b>⬅️ / ➡️</b> (de part et d’autre des jours, en haut) : bloc précédent / suivant. Depuis « Paracha de la semaine », ⬅️ sur le 1er bloc ouvre le 7ᵉ bloc de la parachat précédente et ➡️ sur le 7ᵉ ouvre la suivante ; depuis le Houmach et « Chnayim mikra », elles sont grisées aux bornes de la parachat. Elles restent affichées en haut quand on fait défiler. En bas de page (hors « Chnayim mikra »), « ‹ Paracha précédente » et « Paracha suivante › » changent de parachat.</li></ul>
 <h3>🔤 Lire un verset</h3><ul>
 <li>Chaque verset montre l’hébreu, le Targoum Onkelos (araméen) et Rachi.</li>
 <li><b>Appui court sur un mot</b> : sa traduction. <b>Appui long puis glissement</b> : sélection pour copier-coller.</li>
@@ -141,10 +150,11 @@ header{position:relative}
 <li>Sans marque-page : bloc du jour. Avec marque-page : le bloc de ce verset, ouvert sur ce verset ; les versets précédents restent accessibles en remontant.</li>
 <li>Dans cette activité : seuls Rachi et les traductions sont disponibles (ni autres commentateurs, ni notes, ni corrections).</li></ul>
 <h3>📚 Autres commentateurs</h3><ul>
-<li><b>⚙ Mes commentateurs</b> (écran principal) : choisissez vos favoris, 3 au maximum près du verset (Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah) et 3 près de Rachi (Siftei Chakhamim, Gur Aryeh). Seuls ceux qui existent pour le verset s’affichent.</li>
+<li><b>⚙ Commentateurs favoris</b> (en tête de l’écran principal et du Houmach) : choisissez vos favoris, 3 au maximum près du verset (Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah) et 3 près de Rachi (Siftei Chakhamim, Gur Aryeh). Seuls ceux qui existent pour le verset s’affichent.</li>
 <li><b>Torah Temimah</b> : chaque entrée donne la citation du Talmud ou du midrach avec sa source, puis la note de l’auteur (Baroukh Halévy Epstein) repérée par une lettre, par exemple [ט].</li>
 <li>Hébreu en haut, traduction en bas. Un appui sur un mot met en évidence son équivalent approximatif de l’autre côté.</li>
-<li>Retour arrière du téléphone : ferme la fenêtre.</li></ul>
+<li>Retour arrière du téléphone : ferme la fenêtre.</li>
+<li><b>Sélection</b> : « Tout sélectionner » ne prend que le texte du volet touché (l’hébreu seul, ou la traduction seule), jamais le reste de la page.</li></ul>
 <h3>✎ Corriger une traduction</h3><ul>
 <li>Dans la fenêtre d’un commentaire, « ✎ Corriger » permet de modifier le texte. Votre version est conservée. « ↺ Rétablir l’automatique » l’efface.</li></ul>
 <h3>💡 Notes</h3><ul>
@@ -162,7 +172,7 @@ header{position:relative}
 </div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.5 bêta';
+const VERSION='0.6 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -182,7 +192,7 @@ const $=s=>document.querySelector(s), API='https://www.sefaria.org/api/';
 const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'];
 const NOMS=['Rishon','Chéni','Chlichi','Révi’i','Hamichi','Chichi','Chévi’i'];
 const TODAY=new Date().getDay();
-let ALIYOT=[],PAR=null,cur=TODAY,ISWEEK=false,SCREEN='home',CURBOOK=null,WEEK=null,WEEKP=null,WEEKERR='';
+let NAVX=false,ALIYOT=[],PAR=null,cur=TODAY,ISWEEK=false,SCREEN='home',CURBOOK=null,WEEK=null,WEEKP=null,WEEKERR='';
 const IDX={};
 let LANG='fr';try{LANG=localStorage.getItem('tora-lang')==='en'?'en':'fr'}catch(e){}
 const TL=()=>LANG=='en'?'en':'fr';
@@ -241,22 +251,22 @@ function openGD(){if($('#gd').style.display!='flex')history.pushState({},'');doc
 function closeGD(){$('#gd').style.display='none'}
 function showHome(){
   SCREEN='home';scr('Étude de la Torah','',{});
-  $('#m').innerHTML='<button class="hb" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
+  $('#m').innerHTML='<button class="hb" onclick="openCF()">⚙ Commentateurs favoris<small id="cfs"></small></button>'
+   +'<button class="hb" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
    +'<button class="hb" onclick="go(openDbl)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
    +'<button class="hb" onclick="go(showBooks)">📚 Houmach<small>Les cinq livres et leurs parachiot</small></button>'
-   +'<button class="hb" onclick="openCF()">⚙ Mes commentateurs<small id="cfs"></small></button>'
    +'<button class="hb" onclick="openBM()">🔖 Marque-pages<small id="bmh"></small></button>';
   wkSub();updBm();updCF();
 }
 function wkSub(){
   const w=$('#wkw');if(w)w.textContent=(WEEK?'Paracha de la semaine : '+parFr(WEEK.item.displayValue.en)+' · ':'')+weekDates();
-  const e2=$('#wk2'),bd=store().bmd;if(e2)e2.textContent=bd?'📍 Reprise : '+lbl(bd.id)+' · '+parFr(bd.par):WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
+  const e2=$('#wk2'),bd=WEEK&&store().bmd&&refHas(WEEK.item.ref,store().bmd.id)?store().bmd:null;if(e2)e2.textContent=bd?'📍 Reprise : '+lbl(bd.id)+' · '+parFr(bd.par):WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
   const e=$('#wk');if(!e)return;
   e.textContent=WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
 }
 function showBooks(){
   SCREEN='books';scr('Houmach','',{back:true});
-  $('#m').innerHTML=BOOKS.map(b=>'<button class="hb" onclick="go(showParashot,\''+b+'\')">'+BOOKFR[b]+'<span class="he">'+BOOKHE[b]+'</span></button>').join('');
+  $('#m').innerHTML='<button class="hb" onclick="openCF()">⚙ Commentateurs favoris<small id="cfs"></small></button>'+BOOKS.map(b=>'<button class="hb" onclick="go(showParashot,\''+b+'\')">'+BOOKFR[b]+'<span class="he">'+BOOKHE[b]+'</span></button>').join('');updCF();
 }
 async function showParashot(book){
   SCREEN='plist';CURBOOK=book;scr(BOOKFR[book],'',{back:true});
@@ -264,7 +274,7 @@ async function showParashot(book){
   try{
     const nodes=await bookNodes(book);
     if(SCREEN!='plist'||CURBOOK!=book)return;
-    $('#m').innerHTML=nodes.map((n,i)=>'<button class="hb" onclick="go(openList,\''+book+'\','+i+')">'+esc(parFr(n.en))+(n.he?'<span class="he">'+esc(n.he)+'</span>':'')+'<small>'+esc(refFr(n.ref))+'</small></button>').join('');
+    $('#m').innerHTML='<button class="hb" onclick="openCF()">⚙ Commentateurs favoris<small id="cfs"></small></button>'+nodes.map((n,i)=>'<button class="hb" onclick="go(openList,\''+book+'\','+i+')">'+esc(parFr(n.en))+(n.he?'<span class="he">'+esc(n.he)+'</span>':'')+'<small>'+esc(refFr(n.ref))+'</small></button>').join('');updCF();
   }catch(e){fail(e)}
 }
 async function bookNodes(book){
@@ -299,7 +309,7 @@ function loadWeek(){
   })();
 }
 async function openWeek(d){
-  DBL=d===true;ISWEEK=true;SCREEN='parasha';scr(DBL?'Chnayim mikra ve’ehad targoum':'Paracha de la semaine','Chargement…',{back:true});
+  NAVX=false;DBL=d===true;ISWEEK=true;SCREEN='parasha';scr(DBL?'Chnayim mikra ve’ehad targoum':'Paracha de la semaine','Chargement…',{back:true});
   $('#m').innerHTML='<div id="msg">Chargement…</div>';
   const w=await loadWeek();
   if(!w){fail(new Error(WEEKERR||'Hors connexion'));return}
@@ -312,20 +322,19 @@ function refHas(r,id){
   return (c>c1||(c==c1&&v>=v1))&&(c<c2||(c==c2&&v<=v2));
 }
 async function openDbl(){
-  DBL=true;ISWEEK=true;SCREEN='parasha';scr('Chnayim mikra ve’ehad targoum','Chargement…',{back:true});
+  NAVX=false;DBL=true;ISWEEK=true;SCREEN='parasha';scr('Chnayim mikra ve’ehad targoum','Chargement…',{back:true});
   $('#m').innerHTML='<div id="msg">Chargement…</div>';
-  const b=store().bmd;
-  if(b){try{
-    const n=(await bookNodes(b.id.replace(/ \d+:\d+$/,''))).find(x=>refHas(x.ref,b.id));
-    const i=n&&n.aliyot.length>=7?n.aliyot.findIndex(r=>refHas(r,b.id)):-1;
-    if(i>=0)return startParasha(n.en,n.he,n.ref,n.aliyot,i);
-  }catch(e){}}
   const w=await loadWeek();
   if(!w){fail(new Error(WEEKERR||'Hors connexion'));return}
+  const b=store().bmd;
+  if(b&&refHas(w.item.ref,b.id)){
+    const i=w.aliyot.findIndex(r=>refHas(r,b.id));
+    if(i>=0)return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,i);
+  }
   return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
 }
 function openList(book,i){
-  DBL=false;
+  NAVX=false;DBL=false;
   const n=IDX[book][i];ISWEEK=false;CURBOOK=book;
   if(n.aliyot.length<7){SCREEN='parasha';scr(parFr(n.en),'',{back:true});$('#m').innerHTML='<div id="msg">Découpage en 7 blocs indisponible pour cette parachat.</div>';return}
   return startParasha(n.en,n.he,n.ref,n.aliyot,0);
@@ -337,10 +346,16 @@ function startParasha(en,he,ref,aliyot,day){
 }
 function fail(e){$('#m').innerHTML='<div id="msg">Erreur : '+esc(e.message)+'<br>Vérifiez la connexion internet.<br><br><button onclick="location.reload()">Réessayer</button></div>'}
 function drawTabs(){
-  $('#days').innerHTML=JOURS.map((d,i)=>`<button class="${i==cur?'on ':''}${ISWEEK&&!(DBL&&store().bmd)&&i==TODAY?'today':''}" onclick="load(${i})">${d.slice(0,3)}.<br>${i+1}</button>`).join('');
+  $('#days').innerHTML='<button class="nv" id="nvp" onclick="stepBlk(-1)" aria-label="Bloc précédent">⬅️</button>'+JOURS.map((d,i)=>`<button class="${i==cur?'on ':''}${ISWEEK&&!NAVX&&!(DBL&&store().bmd&&refHas(PAR.ref,store().bmd.id))&&i==TODAY?'today':''}" onclick="load(${i})">${d.slice(0,3)}.<br>${i+1}</button>`).join('')+'<button class="nv" id="nvn" onclick="stepBlk(1)" aria-label="Bloc suivant">➡️</button>';
+}
+const CX=()=>ISWEEK&&!DBL;
+function stepBlk(d){
+  if(d>0&&cur>=6){if(CX())goPar(1,0);return}
+  if(d<0&&cur<=0){if(CX())goPar(-1,6);return}
+  const i=cur+d;if(i>=0&&i<=6)load(i);
 }
 async function load(i){
-  cur=i;drawTabs();closePop();
+  cur=i;drawTabs();closePop();$('#nvp').disabled=i==0&&!CX();$('#nvn').disabled=i==6&&!CX();
   const ref=ALIYOT[i];
   $('#sub').textContent=JOURS[i]+' — bloc '+(i+1)+'/7 ('+NOMS[i]+') · '+ref;
   $('#m').innerHTML='<div id="msg">Chargement du bloc…</div>';
@@ -383,9 +398,26 @@ async function load(i){
         out.append(card);
       }
     }
+    if(!DBL){const nb=document.createElement('div');nb.id='nxt';
+      nb.innerHTML='<button class="hb" onclick="goPar(-1,0)">‹ Paracha précédente</button><button class="hb" onclick="goPar(1,0)">Paracha suivante ›</button>';
+      out.append(nb)}
     $('#m').innerHTML='';$('#m').append(out);window.scrollTo(0,0);updLamps();updBm();
     if(st){const el=[...document.querySelectorAll('.v')].find(x=>x.dataset.id==bmd.id);if(el)el.scrollIntoView({block:'start'})}
   }catch(e){fail(e)}
+}
+async function goPar(dir,day){
+  try{
+    const book=PAR.ref.split(/ \d/)[0];let nodes=await bookNodes(book),k=nodes.findIndex(n=>n.ref===PAR.ref);
+    if(k<0)k=nodes.findIndex(n=>n.aliyot[0]&&PAR.ref.startsWith(n.aliyot[0].split('-')[0]));
+    if(k<0){toast('Parachat introuvable');return}
+    let nn=nodes[k+dir],bk=book;
+    if(!nn){const bi=BOOKS.indexOf(book)+dir;
+      if(bi>=0&&bi<BOOKS.length){bk=BOOKS[bi];const L=await bookNodes(bk);nn=dir>0?L[0]:L[L.length-1]}}
+    if(!nn){toast(dir>0?'Dernière parachat du Houmach':'Première parachat du Houmach');return}
+    if(nn.aliyot.length<7){toast('Découpage en 7 blocs indisponible pour '+parFr(nn.en));return}
+    history.pushState({},'');CURBOOK=bk;NAVX=true;
+    await startParasha(nn.en,nn.he,nn.ref,nn.aliyot,day);
+  }catch(e){toast('Impossible : '+e.message)}
 }
 function ttConv(h){
   const b=new DOMParser().parseFromString('<body>'+h,'text/html').body,notes=[];
@@ -758,7 +790,7 @@ async function goBM(b){
     if(n&&n.aliyot.length>=7){
       const i=Math.max(0,n.aliyot.findIndex(inRange));
       closeBM();ISWEEK=false;CURBOOK=book;
-      DBL=false;await startParasha(n.en,n.he,n.ref,n.aliyot,i);scrollTo_();return;
+      NAVX=false;DBL=false;await startParasha(n.en,n.he,n.ref,n.aliyot,i);scrollTo_();return;
     }
   }catch(e){}
   history.back();
@@ -781,7 +813,7 @@ document.addEventListener('click',e=>{
     else showPop(b.textContent,ws,'Pas de traduction anglaise sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier')}
   else rashi(card);
 });
-/* ---------- Mes commentateurs (favoris) ---------- */
+/* ---------- Commentateurs favoris ---------- */
 let CFS={v:[],r:[]};
 const cfOrder=Object.keys(COMM);
 function cfSummary(){return 'Verset : '+(favs('v').map(k=>COMM[k].n).join(', ')||'aucun')+' · Rachi : '+(favs('r').map(k=>COMM[k].n).join(', ')||'aucun')}
@@ -805,6 +837,26 @@ function toggleCF(k){
   else CFS[g]=L.concat(k).sort((a,b)=>cfOrder.indexOf(a)-cfOrder.indexOf(b));
   const s=store();s.fav={v:CFS.v,r:CFS.r};put(s);drawCF();
 }
+
+/* ---------- Sélection de texte limitée au volet touché ---------- */
+let SCOPE=null;
+const scopeOf=t=>{
+  if(!t||!t.closest||t.closest('textarea'))return null;
+  return t.closest('#ohHe,#ohFr,#pop .f,#gdc')||t.closest('#m');
+};
+const setScope=e=>{SCOPE=scopeOf(e.target)};
+document.addEventListener('touchstart',setScope,{passive:true,capture:true});
+document.addEventListener('mousedown',setScope,true);
+document.addEventListener('selectionchange',()=>{
+  const s=getSelection();if(!SCOPE||!s||!s.rangeCount||s.isCollapsed)return;
+  const r=s.getRangeAt(0),sr=document.createRange();sr.selectNodeContents(SCOPE);
+  const outS=r.compareBoundaryPoints(Range.START_TO_START,sr)<0,outE=r.compareBoundaryPoints(Range.END_TO_END,sr)>0;
+  if(!outS&&!outE)return;
+  const n=r.cloneRange();
+  if(outS)n.setStart(sr.startContainer,sr.startOffset);
+  if(outE)n.setEnd(sr.endContainer,sr.endOffset);
+  s.removeAllRanges();s.addRange(n);
+});
 
 updFl();loadWeek();showWelcome();history.replaceState({},'');
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});

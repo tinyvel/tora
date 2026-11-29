@@ -24,7 +24,7 @@ Adresse du site : https://tinyvel.github.io/tora/
 - Lampe : note personnelle sur le verset ou sur Rachi.
 - Appui long sur le numéro de verset ou sur le nom d'un commentateur : ajout aux marque-pages (📍).
 
-**Commentateurs favoris** (bouton « ⚙ Mes commentateurs » de l'écran principal)
+**Commentateurs favoris** (bouton « ⚙ Commentateurs favoris » en tête de l'écran principal et du Houmach ; ils s'appliquent aussi au Houmach)
 - Jusqu'à **3 commentateurs près du verset**, choisis parmi : Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah.
 - Jusqu'à **3 commentateurs près de Rachi**, choisis parmi : Siftei Chakhamim, Gur Aryeh.
 - Choix par défaut : Or HaChaïm, Ramban, Torah Temimah (verset) ; Siftei Chakhamim, Gur Aryeh (Rachi). Le choix est enregistré sur l'appareil, et inclus dans la sauvegarde/restauration.
