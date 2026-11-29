@@ -157,8 +157,8 @@ header{position:relative}
 <li><b>Sélection</b> : « Tout sélectionner » ne prend que le texte du volet touché (l’hébreu seul, ou la traduction seule), jamais le reste de la page.</li></ul>
 <h3>✎ Corriger une traduction</h3><ul>
 <li>Dans la fenêtre d’un commentaire, « ✎ Corriger » permet de modifier le texte. Votre version est conservée. « ↺ Rétablir l’automatique » l’efface.</li></ul>
-<h3>💡 Notes</h3><ul>
-<li>Touchez la lampe à côté du numéro de verset ou de « Rachi » pour écrire une note. La lampe s’allume quand une note existe.</li></ul>
+<h3>✒️ Notes</h3><ul>
+<li>Touchez la lampe à côté du numéro de verset ou de « Rachi » pour écrire une note. Le stylo ✒️ s’allume quand une note existe.</li></ul>
 <h3>📍 Marque-pages</h3><ul>
 <li><b>Appui long sur le numéro du verset</b> ou sur le nom d’un commentateur : ajoute un marque-page (📍).</li>
 <li>La liste (en haut de page ou sur l’écran d’accueil) permet de rejoindre le verset ou de le supprimer avec ✕.</li></ul>
@@ -359,7 +359,7 @@ function stepBlk(d){
 async function load(i){
   cur=i;drawTabs();closePop();$('#nvp').disabled=i==0&&!CX();$('#nvn').disabled=i==6&&!CX();
   const ref=ALIYOT[i];
-  $('#sub').textContent=JOURS[i]+' — bloc '+(i+1)+'/7 ('+NOMS[i]+') · '+ref;
+  $('#sub').textContent=DBL?('Chnayim mikra - '+ref).toUpperCase():(ISWEEK?('Parachat hachavoua - '+ref).toUpperCase():JOURS[i]+' — bloc '+(i+1)+'/7 ('+NOMS[i]+') · '+ref);
   $('#m').innerHTML='<div id="msg">Chargement du bloc…</div>';
   try{
     const mm=ref.match(/^(.+?) (\d+):(\d+)-(?:(\d+):)?(\d+)$/);
@@ -390,7 +390,7 @@ async function load(i){
           card.dataset[k+'v']=x.v;
         });
         const btn=k=>card.dataset[k]&&card.dataset[k]!='[]'?'<span class="ohb" data-c="'+k+'" title="'+COMM[k].n+'">'+COMM[k].n+'</span>':'';
-        card.innerHTML=DBL?'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span></div>':'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span><span class="lamp" data-n="nv" title="Ma note sur ce verset">💡</span>'+FV.map(btn).join('')+'</div>';
+        card.innerHTML=DBL?'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span></div>':'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span><span class="lamp" data-n="nv" title="Ma note sur ce verset">✒️</span>'+FV.map(btn).join('')+'</div>';
         card.append(blk('he','',he[v-1]));
         if(DBL){const d2=document.createElement('div');d2.className='blk he sec';d2.textContent=plain(he[v-1]);card.append(d2)}
         const t=ta[v-1];if(t)card.append(blk('ar','Targoum Onkelos (araméen)',t));
@@ -442,7 +442,7 @@ function plain(h){
 }
 function blk(cls,label,html){
   const d=document.createElement('div');d.className='blk '+cls;
-  if(label)d.innerHTML=cls=='ra'?'<div class="lrow"><span class="lab tap" data-k="ra">'+label+'</span>'+(DBL?'':'<span class="lamp" data-n="nr" title="Ma note sur Rachi">💡</span>')+'</div>':'<span class="lab">'+label+'</span>';
+  if(label)d.innerHTML=cls=='ra'?'<div class="lrow"><span class="lab tap" data-k="ra">'+label+'</span>'+(DBL?'':'<span class="lamp" data-n="nr" title="Ma note sur Rachi">✒️</span>')+'</div>':'<span class="lab">'+label+'</span>';
   if(cls=='he')html=(html||'').replace(/[\u0591-\u05AF\u05BD]/g,'');
   const body=new DOMParser().parseFromString('<body>'+(html||''),'text/html').body;
   body.querySelectorAll('sup,i.footnote,script,style,img,iframe').forEach(e=>e.remove());
