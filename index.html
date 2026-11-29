@@ -150,7 +150,7 @@ header{position:relative}
 <li>Sans marque-page : bloc du jour. Avec marque-page : le bloc de ce verset, ouvert sur ce verset ; les versets précédents restent accessibles en remontant.</li>
 <li>Dans cette activité : seuls Rachi et les traductions sont disponibles (ni autres commentateurs, ni notes, ni corrections).</li></ul>
 <h3>📚 Autres commentateurs</h3><ul>
-<li><b>⚙ Commentateurs favoris</b> (en tête de l’écran principal et du Houmach) : choisissez vos favoris, 3 au maximum près du verset (Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah) et 3 près de Rachi (Siftei Chakhamim, Gur Aryeh). Seuls ceux qui existent pour le verset s’affichent.</li>
+<li><b>⚙ Commentateurs favoris</b> (en tête de l’écran principal et du Houmach) : choisissez vos favoris, 3 au maximum près du verset (Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah) et 3 près de Rachi (Siftei Chakhamim, Gur Aryeh, Mizrachi, Maskil LeDavid). Seuls ceux qui existent pour le verset s’affichent.</li>
 <li><b>Torah Temimah</b> : chaque entrée donne la citation du Talmud ou du midrach avec sa source, puis la note de l’auteur (Baroukh Halévy Epstein) repérée par une lettre, par exemple [ט].</li>
 <li>Hébreu en haut, traduction en bas. Un appui sur un mot met en évidence son équivalent approximatif de l’autre côté.</li>
 <li>Retour arrière du téléphone : ferme la fenêtre.</li>
@@ -184,7 +184,9 @@ const COMM={
  bt:{n:'Baal HaTourim',g:'v',t:(b,c)=>'Baal HaTurim on '+b+' '+c},
  tt:{n:'Torah Temimah',g:'v',t:(b,c)=>'Torah Temimah on Torah, '+b+' '+c},
  sc:{n:'Siftei Chakhamim',g:'r',t:(b,c)=>'Siftei Chakhamim, '+b+' '+c},
- ga:{n:'Gur Aryeh',g:'r',t:(b,c)=>'Gur Aryeh on '+b+' '+c}};
+ ga:{n:'Gur Aryeh',g:'r',t:(b,c)=>'Gur Aryeh on '+b+' '+c},
+ mz:{n:'Mizrachi',g:'r',t:(b,c)=>'Mizrachi, '+b+' '+c,t2:(b,c)=>'Mizrachi on Rashi, '+b+' '+c},
+ ml:{n:'Maskil LeDavid',g:'r',t:(b,c)=>'Maskil LeDavid, '+b+' '+c,t2:(b,c)=>'Maskil LeDavid on Rashi, '+b+' '+c}};
 const FAVDEF={v:['oh','rm','tt'],r:['sc','ga']},FAVMAX=3;
 function favs(g){const f=(store().fav||{})[g];return (Array.isArray(f)?f:FAVDEF[g]).filter(k=>COMM[k]&&COMM[k].g==g).slice(0,FAVMAX)}
 let DBL=false;
@@ -371,7 +373,7 @@ async function load(i){
     const FV=DBL?[]:favs('v'),FR=DBL?[]:favs('r'),FAV=[...FV,...FR];
     const out=document.createDocumentFragment();
     for(let c=c1;c<=c2;c++){
-      const [hr,ta,rr,...cm]=await Promise.all([getR(book+' '+c),get('Onkelos '+book+' '+c),getR('Rashi on '+book+' '+c),...FAV.map(k=>getR(COMM[k].t(book,c)))]);
+      const [hr,ta,rr,...cm]=await Promise.all([getR(book+' '+c),get('Onkelos '+book+' '+c),getR('Rashi on '+book+' '+c),...FAV.map(async k=>{let x=await getR(COMM[k].t(book,c));if(!x.he.length&&COMM[k].t2)x=await getR(COMM[k].t2(book,c));return x})]);
       const he=hr.he,ra=rr.he,a=c==c1?v1:1,b=c==c2?v2:he.length;
       for(let v=a;v<=b;v++){
         const card=document.createElement('div');card.className='v';let ev=[].concat(hr.en[v-1]||[]).flat(9).map(plain).filter(Boolean).join(' ');
