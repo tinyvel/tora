@@ -40,7 +40,7 @@ main{max-width:760px;margin:0 auto;padding:0 10px}
 .lamp{cursor:pointer;font-size:1.15rem;padding:5px 6px;display:inline-block;filter:grayscale(1);opacity:.35;line-height:1}
 .lamp.on{filter:none;opacity:1;text-shadow:0 0 10px #ffc83d}
 #pop{position:fixed;left:0;right:0;bottom:0;background:var(--card);color:var(--tx);border-top:2px solid var(--ac);
-padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:10;display:none;max-height:45vh;overflow:auto;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:26;display:none;max-height:45vh;overflow:auto;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
 #pop .o{direction:rtl;font:1.2rem "Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif;color:var(--ac);margin-bottom:6px}
 #pop .f{font-size:1.1rem;line-height:1.5;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
 #pop small{display:block;color:var(--mu);margin-top:8px;font-size:.7rem}
@@ -101,6 +101,7 @@ header{position:relative}
 #gdb{color:var(--ac);text-decoration:underline;font-size:.85rem;cursor:pointer;padding:6px;display:inline-block}
 .wl{padding:4px 4px 10px}
 .hb.ent{text-align:center;font-weight:600;color:#333;background:linear-gradient(#f6f6f6,#d8d8d8);border:1px solid #b5b5b5;border-radius:12px;box-shadow:0 4px 0 #a0a0a0,0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.rf{color:var(--ac);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 .hb.rel{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .hb.rel:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
 .hb.ent:active{transform:translateY(3px);box-shadow:0 1px 0 #a0a0a0,0 2px 4px rgba(0,0,0,.25)}
@@ -144,6 +145,7 @@ header{position:relative}
 <li>Chaque verset montre l’hébreu, le Targoum Onkelos (araméen) et Rachi.</li>
 <li><b>Appui court sur un mot</b> : sa traduction. <b>Appui long puis glissement</b> : sélection pour copier-coller.</li>
 <li><b>Toucher le numéro du verset</b> : traduction du verset. <b>Toucher « Rachi »</b> : traduction du commentaire.</li>
+<li><b>Références soulignées en pointillés</b> (dans Rachi, les commentateurs et leurs traductions) : touchez-les pour afficher le verset de la Bible visé. En hébreu, une référence incomplète est complétée grâce à la traduction quand les deux listes concordent ; sinon elle n’est pas cliquable.</li>
 <li><b>🇫🇷 / 🇬🇧</b> (en haut à droite) : langue des traductions.</li></ul>
 <h3>🔁 Chnayim mikra ve’ehad targoum</h3><ul>
 <li>Lire deux fois chaque verset, puis une fois son Targoum. Ce bouton (2ᵉ de l’écran principal) ouvre le bloc du jour avec chaque verset affiché deux fois.</li>
@@ -174,7 +176,7 @@ header{position:relative}
 </div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.6 bêta';
+const VERSION='0.8.2 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -218,6 +220,7 @@ function scr(t,sub,o){
 }
 function go(fn,...a){history.pushState({},'');return fn(...a)}
 window.addEventListener('popstate',()=>{
+  if($('#pop').style.display=='block'){closePop();history.pushState({},'');return}
   if($('#cf').style.display=='flex'){closeCF();return}
   if($('#gd').style.display=='flex'){closeGD();return}
   if($('#bm').style.display=='flex'){closeBM();return}
@@ -384,6 +387,7 @@ async function load(i){
         let en=[].concat(rr.en[v-1]||[]).flat(9).map(plain).filter(Boolean).join('\n');
         if((en.match(/[\u05D0-\u05EA]/g)||[]).length>(en.match(/[A-Za-z]/g)||[]).length)en='';
         card.dataset.en=en;card.dataset.env=rr.v;
+        {const rh=[].concat(ra[v-1]||[]).flat(9),re=[].concat(rr.en[v-1]||[]).flat(9);card.dataset.enl=JSON.stringify(rh.map((h,k)=>h?plain(re[k]||''):null).filter(z=>z!==null))}
         const hasHe=x=>/[\u05D0-\u05EA]/.test(x),isEn=x=>(x.match(/[A-Za-z]/g)||[]).length>(x.match(/[\u05D0-\u05EA]/g)||[]).length;
         FAV.forEach((k,ix)=>{
           const x=cm[ix],H=[].concat(x.he[v-1]||[]).flat(9),E=[].concat(x.en[v-1]||[]).flat(9);
@@ -398,6 +402,7 @@ async function load(i){
         const t=ta[v-1];if(t)card.append(blk('ar','Targoum Onkelos (araméen)',t));
         const r=[].concat(ra[v-1]||[]).flat(9).filter(Boolean);
         if(r.length)card.append(blk('ra','Rachi',r.map(x=>'<p>'+x+'</p>').join('')));
+        {let el=null;try{el=JSON.parse(card.dataset.enl||'null')}catch(e){}linkRefs(card.querySelector('.ra'),card.dataset.id,el&&el.length?el:card.dataset.en)}
         {const row=DBL?null:card.querySelector('.ra .lrow');if(row)row.insertAdjacentHTML('beforeend',FR.map(btn).join(''))}
         out.append(card);
       }
@@ -494,7 +499,7 @@ async function showPop(orig,words,note,src,sl){
   p.querySelector('.o').textContent=orig.length>300?orig.slice(0,300)+'…':orig;
   if(LANG=='en')note=(src&&sl=='en')?'English translation from Sefaria':'Automatic translation from Hebrew – to be checked';
   p.querySelector('.f').textContent='…';$('#nt').textContent=note||'Traduction automatique – à vérifier';p.style.display='block';
-  try{const r=await tr(src||orig,sl);if(id==popId)p.querySelector('.f').textContent=r}
+  try{const r=await tr(src||orig,sl);if(id==popId){p.querySelector('.f').textContent=r;linkRefs(p.querySelector('.f'))}}
   catch(e){if(id==popId)p.querySelector('.f').textContent='Traduction indisponible ('+e.message+')'}
 }
 function showFr(orig,words,fr,note){
@@ -502,7 +507,7 @@ function showFr(orig,words,fr,note){
   document.querySelectorAll('.w.hl').forEach(w=>w.classList.remove('hl'));
   words.forEach(w=>w.classList.add('hl'));
   popId++;const p=$('#pop');
-  p.querySelector('.o').textContent=orig;p.querySelector('.f').textContent=fr;
+  p.querySelector('.o').textContent=orig;p.querySelector('.f').textContent=fr;linkRefs(p.querySelector('.f'));
   $('#nt').textContent=note||'';p.style.display='block';
 }
 function closePop(){setAct('none');popId++;$('#pop').style.display='none';document.querySelectorAll('.w.hl').forEach(w=>w.classList.remove('hl'))}
@@ -635,7 +640,7 @@ function ohRender(){
   OHC.texts.forEach((t,i)=>{
     const f=document.createElement('div');f.className='pa';f.dataset.i=i;
     String(t).split('\n').forEach(line=>{const p=document.createElement('p');wrapFr(p,line);f.append(p)});
-    F.append(f);
+    F.append(f);linkRefs(f,OHC.card.dataset.id);
   });
 }
 async function openOH(card,K){
@@ -650,7 +655,7 @@ async function openOH(card,K){
   groups.forEach((g,i)=>{
     const h=document.createElement('div');h.className='pa';h.dataset.i=i;
     g.he.forEach(x=>{const p=document.createElement('p');p.append(...cleanBody(x).childNodes);h.append(p)});
-    H.append(h);
+    linkRefs(h,card.dataset.id,g.en.join('\n'));H.append(h);
     const f=document.createElement('div');f.className='pa';f.dataset.i=i;f.textContent='…';F.append(f);
   });
   const ctx=OHC={card,K,groups,texts:groups.map(()=>''),key:'c'+K+':'+card.dataset.id,corr:false};
@@ -673,7 +678,7 @@ async function openOH(card,K){
       const e=g.en.join('\n').trim();const txt=e?await tr(e,'en'):await tr(g.he.map(x=>K=='tt'?x.split(/<br\s*\/?>/i).map(plain).filter(Boolean).join('\n'):plain(x)).join('\n'));
       if(OHC!==ctx)return;
       ctx.texts[i]=txt;f.innerHTML='';
-      txt.split('\n').forEach(line=>{const p=document.createElement('p');wrapFr(p,line);f.append(p)});
+      txt.split('\n').forEach(line=>{const p=document.createElement('p');wrapFr(p,line);f.append(p)});linkRefs(f,card.dataset.id);
     }catch(e){if(OHC===ctx&&f)f.textContent='Traduction indisponible ('+e.message+')'}
   }));
 }
@@ -804,6 +809,7 @@ async function goBM(b){
 /* ---------- Clic sur la référence du verset ou sur « Rachi » : traduction intégrale ---------- */
 document.addEventListener('click',e=>{
   if(Date.now()-LP<800)return;
+  const rf=e.target.closest('.rf');if(rf&&rf.dataset.ref&&!String(getSelection()).trim()){openRef(rf.dataset.ref);return}
   const oh=e.target.closest('.ohb');if(oh){openOH(oh.closest('.v'),oh.dataset.c);return}
   const l=e.target.closest('.lamp');if(l){note(l.closest('.v'),l.dataset.n);return}
   const t=e.target.closest('.tap');
@@ -817,6 +823,129 @@ document.addEventListener('click',e=>{
     else showPop(b.textContent,ws,'Pas de traduction anglaise sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier')}
   else rashi(card);
 });
+/* ---------- Références bibliques cliquables ---------- */
+const HV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+function heNum(t){const L=t.replace(/["'׳״]/g,'').split('');if(!L.length||L.length>3)return 0;let v=0,pv=999;for(const c of L){const x=HV[c];if(!x||x>pv)return 0;v+=x;pv=x}return v}
+const HEB1={'בראשית':'Genesis','שמות':'Exodus','ויקרא':'Leviticus','במדבר':'Numbers','דברים':'Deuteronomy','יהושע':'Joshua','שופטים':'Judges','ישעיה':'Isaiah','ישעיהו':'Isaiah','ירמיה':'Jeremiah','ירמיהו':'Jeremiah','יחזקאל':'Ezekiel','הושע':'Hosea','יואל':'Joel','עמוס':'Amos','עובדיה':'Obadiah','יונה':'Jonah','מיכה':'Micah','נחום':'Nahum','חבקוק':'Habakkuk','צפניה':'Zephaniah','חגי':'Haggai','זכריה':'Zechariah','מלאכי':'Malachi','תהלים':'Psalms','תהילים':'Psalms','משלי':'Proverbs','איוב':'Job','שיר השירים':'Song of Songs','רות':'Ruth','איכה':'Lamentations','קהלת':'Ecclesiastes','אסתר':'Esther','דניאל':'Daniel','עזרא':'Ezra','נחמיה':'Nehemiah'};
+const HEB2={'שמואל':'Samuel','מלכים':'Kings','דברי הימים':'Chronicles'};
+const hAlt=o=>Object.keys(o).sort((a,b)=>b.length-a.length).join('|').replace(/ /g,'\\s+');
+const HN='(?:[א-ת]["\'׳״]?){1,3}',HS='(?:\\s*[,:]\\s*|\\s+)',HP='[ובכלמשה]{0,2}',HV2='(?:(?:פסוק|פס["\'׳.]*)\\s+)?';
+const reHe1=new RegExp('(?<![א-ת])'+HP+'('+hAlt(HEB1)+')'+HS+'(?:פרק\\s+)?('+HN+')'+HS+HV2+'('+HN+')(?![א-ת])','g');
+const reHe2=new RegExp('(?<![א-ת])'+HP+'('+hAlt(HEB2)+')\\s+([אב])["\'׳]?'+HS+'(?:פרק\\s+)?('+HN+')'+HS+HV2+'('+HN+')(?![א-ת])','g');
+const reHe3=new RegExp('(?<![א-ת])(?:להלן|לעיל)\\s+(?:(?:פסוק|פס["\'׳.]*)\\s+('+HN+')|('+HN+')'+HS+'('+HN+'))(?![א-ת])','g');
+const reHe4=new RegExp('(?<![א-ת])(?:להלן|לעיל)\\s+(?:(?:פרק|פסוק|פס["\'׳.]*)\\s+)?('+HN+')(?![א-ת])','g');
+const reHe5=new RegExp('(?<![א-ת])'+HP+'('+hAlt(HEB1)+')'+HS+'(?:פרק\\s+)?('+HN+')(?![א-ת])','g');
+const reHe6=new RegExp('(?<![א-ת])'+HP+'('+hAlt(HEB2)+')\\s+([אב])["\'׳]?'+HS+'(?:פרק\\s+)?('+HN+')(?![א-ת])','g');
+function heRefs(S,ctx,E){
+  let T='',map=[];
+  for(let i=0;i<S.length;i++){let c=S[i];if(c>='\u0591'&&c<='\u05C7'){if(c=='\u05BE')c=' ';else continue}T+=c;map.push(i)}
+  const R=[],C=[],ok=(c,v)=>c>=1&&c<=150&&v>=1&&v<=176;
+  const push=(m,ref)=>R.push({ti:m.index,te:m.index+m[0].length,ref});
+  let m;
+  reHe1.lastIndex=0;
+  while(m=reHe1.exec(T)){const c=heNum(m[2]),v=heNum(m[3]);if(ok(c,v))push(m,HEB1[m[1].replace(/\s+/g,' ')]+' '+c+':'+v)}
+  reHe2.lastIndex=0;
+  while(m=reHe2.exec(T)){const c=heNum(m[3]),v=heNum(m[4]);if(ok(c,v))push(m,(m[2]=='א'?'I ':'II ')+HEB2[m[1].replace(/\s+/g,' ')]+' '+c+':'+v)}
+  const cm=(ctx||'').match(/^(.+) (\d+):\d+$/);
+  if(cm){
+    reHe3.lastIndex=0;
+    while(m=reHe3.exec(T)){
+      if(m[1]){const v=heNum(m[1]);if(ok(1,v))push(m,cm[1]+' '+cm[2]+':'+v)}
+      else{const c=heNum(m[2]),v=heNum(m[3]);if(ok(c,v))push(m,cm[1]+' '+c+':'+v)}
+    }
+  }
+  /* références incomplètes (entre parenthèses) : complétées par celles de la traduction, si les deux listes concordent */
+  if(E&&E.length){
+    const free=(a,b)=>!R.some(x=>a<x.te&&b>x.ti)&&!C.some(x=>a<x.te&&b>x.ti);
+    const par=a=>/\(\s*$/.test(T.slice(Math.max(0,a-3),a));
+    const cand=(m,n)=>{const a=m.index,b=a+m[0].length;if(n>=1&&n<=150&&par(a)&&free(a,b))C.push({ti:a,te:b,ref:null})};
+    reHe4.lastIndex=0;while(m=reHe4.exec(T))cand(m,heNum(m[1]));
+    reHe5.lastIndex=0;while(m=reHe5.exec(T))cand(m,heNum(m[2]));
+    reHe6.lastIndex=0;while(m=reHe6.exec(T))cand(m,heNum(m[3]));
+    const A=[...R,...C].sort((a,b)=>a.ti-b.ti),b0=x=>x.split('-')[0];
+    if(A.length==E.length&&A.every((x,i)=>!x.ref||b0(x.ref)==b0(E[i])))A.forEach((x,i)=>{if(!x.ref)x.ref=E[i]});
+    else{
+      const rest=E.slice();
+      R.forEach(x=>{const k=rest.findIndex(e=>b0(e)==b0(x.ref));if(k>=0)rest.splice(k,1)});
+      C.sort((p,q)=>p.ti-q.ti);
+      if(rest.length==C.length)C.forEach((x,i)=>{x.ref=rest[i]});
+    }
+  }
+  return R.concat(C).filter(x=>x.ref).map(x=>({s:map[x.ti],e:map[x.te-1]+1,ref:x.ref}));
+}
+const FOLD=s=>s.split('').map(c=>c.normalize('NFD')[0]||c).join('').toLowerCase();
+const BK={genesis:'Genesis',genese:'Genesis',exodus:'Exodus',exode:'Exodus',leviticus:'Leviticus',levitique:'Leviticus',numbers:'Numbers',nombres:'Numbers',deuteronomy:'Deuteronomy',deuteronome:'Deuteronomy',joshua:'Joshua',josue:'Joshua',judges:'Judges',juges:'Judges',isaiah:'Isaiah',isaie:'Isaiah',esaie:'Isaiah',jeremiah:'Jeremiah',jeremie:'Jeremiah',ezekiel:'Ezekiel',ezechiel:'Ezekiel',hosea:'Hosea',osee:'Hosea',joel:'Joel',amos:'Amos',obadiah:'Obadiah',abdias:'Obadiah',jonah:'Jonah',jonas:'Jonah',micah:'Micah',michee:'Micah',nahum:'Nahum',habakkuk:'Habakkuk',habacuc:'Habakkuk',zephaniah:'Zephaniah',sophonie:'Zephaniah',haggai:'Haggai',aggee:'Haggai',zechariah:'Zechariah',zacharie:'Zechariah',malachi:'Malachi',malachie:'Malachi',psalms:'Psalms',psalm:'Psalms',psaumes:'Psalms',psaume:'Psalms',proverbs:'Proverbs',proverbes:'Proverbs',job:'Job','song of songs':'Song of Songs','song of solomon':'Song of Songs','cantique des cantiques':'Song of Songs',ruth:'Ruth',lamentations:'Lamentations',ecclesiastes:'Ecclesiastes',ecclesiaste:'Ecclesiastes',esther:'Esther',daniel:'Daniel',ezra:'Ezra',esdras:'Ezra',nehemiah:'Nehemiah',nehemie:'Nehemiah'};
+const BKN={samuel:'Samuel',kings:'Kings',rois:'Kings',chronicles:'Chronicles',chroniques:'Chronicles'};
+const NP='1er|ier|iie|2e|2d|ii|i|1|2';
+const reTr=new RegExp('(?<![a-z0-9])((?:'+NP+')\\s?(?:samuel|kings|rois|chronicles|chroniques)|'+hAlt(BK)+')\\.?\\s+(\\d{1,3})\\s?[:.,]\\s?(\\d{1,3})(?:\\s?[-–]\\s?(\\d{1,3}))?(?![0-9])','g');
+function trRefs(S){
+  const F=FOLD(S),out=[];let m;
+  reTr.lastIndex=0;
+  while(m=reTr.exec(F)){
+    const k=m[1].replace(/\s+/g,' '),nb=k.match(new RegExp('^('+NP+') ?(samuel|kings|rois|chronicles|chroniques)$'));
+    const t=nb?(/^(1er|ier|i|1)$/.test(nb[1])?'I ':'II ')+BKN[nb[2]]:BK[k];
+    if(!t)continue;
+    const c=+m[2],v=+m[3],v2=m[4]&&+m[4]>v?+m[4]:0;
+    if(c<1||c>150||v<1||v>176)continue;
+    out.push({s:m.index,e:m.index+m[0].length,ref:t+' '+c+':'+v+(v2?'-'+v2:'')});
+  }
+  return out;
+}
+function linkRefs(root,ctx,en){
+  try{
+    if(!root||root.querySelector('.rf'))return;
+    const atoms=[],seen=new Set();let S='',last=null,n;
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while(n=tw.nextNode()){
+      const pe=n.parentElement,w=pe&&pe.closest('.w'),a=(w&&root.contains(w))?w:n;
+      if(seen.has(a))continue;seen.add(a);
+      const b=(a.nodeType==1?a:pe).closest('p,div,li');
+      if(last&&b!==last)S+='\n';
+      last=b;
+      const t=a.nodeType==1?a.textContent:a.data;
+      atoms.push({a,s:S.length,e:S.length+t.length,t});S+=t;
+    }
+    const L=S.split('\n'),off=[];let o=0;L.forEach(t=>{off.push(o);o+=t.length+1});
+    const hl=L.map((t,i)=>i).filter(i=>/[\u05D0-\u05EA]/.test(L[i]));
+    let M=[];
+    if(Array.isArray(en)&&en.length&&hl.length==en.length){
+      hl.forEach((i,k)=>heRefs(L[i],ctx,trRefs(en[k]).map(x=>x.ref)).forEach(x=>M.push({s:x.s+off[i],e:x.e+off[i],ref:x.ref})));
+    }else{
+      const E=en?trRefs(Array.isArray(en)?en.join('\n'):en).map(x=>x.ref):null;
+      M=heRefs(S,ctx,E);
+    }
+    M=M.concat(trRefs(S));
+    if(!M.length)return;
+    for(const x of atoms){
+      const ov=M.filter(m=>m.s<x.e&&m.e>x.s).sort((p,q)=>p.s-q.s);if(!ov.length)continue;
+      if(x.a.nodeType==1){x.a.classList.add('rf');x.a.dataset.ref=ov[0].ref;continue}
+      if(!/\S/.test(x.t))continue;
+      const frag=document.createDocumentFragment();let p=0;
+      for(const m of ov){
+        const a=Math.max(0,m.s-x.s),b=Math.min(x.t.length,m.e-x.s);if(a<p)continue;
+        if(a>p)frag.append(x.t.slice(p,a));
+        const sp=document.createElement('span');sp.className='rf';sp.dataset.ref=m.ref;sp.textContent=x.t.slice(a,b);frag.append(sp);p=b;
+      }
+      if(p<x.t.length)frag.append(x.t.slice(p));
+      x.a.replaceWith(frag);
+    }
+  }catch(e){}
+}
+const REFC={};
+async function openRef(ref){
+  const lb=refFr(ref);toast('Chargement : '+lb);
+  try{
+    let d=REFC[ref];
+    if(!d){d=await j(API+'texts/'+encodeURIComponent(ref)+'?context=0&commentary=0&pad=0');REFC[ref]=d}
+    const he=[].concat(d.he||[]).flat(9).map(plain).filter(Boolean).join(' ').replace(/\u05BD/g,'');
+    let en=[].concat(d.text||[]).flat(9).map(plain).filter(Boolean).join(' ');
+    if((en.match(/[\u05D0-\u05EA]/g)||[]).length>(en.match(/[A-Za-z]/g)||[]).length)en='';
+    if(!he)throw new Error('texte vide');
+    showPop(he,[],en?'Traduction anglaise de Sefaria ('+(d.versionTitle||'Sefaria')+') traduite automatiquement en français – à vérifier':'Pas de traduction anglaise sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier',en,'en');
+    $('#nt').textContent=lb+' · '+$('#nt').textContent;
+  }catch(e){toast('Verset introuvable : '+lb)}
+}
+
 /* ---------- Commentateurs favoris ---------- */
 let CFS={v:[],r:[]};
 const cfOrder=Object.keys(COMM);
