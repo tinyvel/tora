@@ -101,6 +101,8 @@ header{position:relative}
 #gdb{color:var(--ac);text-decoration:underline;font-size:.85rem;cursor:pointer;padding:6px;display:inline-block}
 .wl{padding:4px 4px 10px}
 .hb.ent{text-align:center;font-weight:600;color:#333;background:linear-gradient(#f6f6f6,#d8d8d8);border:1px solid #b5b5b5;border-radius:12px;box-shadow:0 4px 0 #a0a0a0,0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.hb.rel{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.hb.rel:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
 .hb.ent:active{transform:translateY(3px);box-shadow:0 1px 0 #a0a0a0,0 2px 4px rgba(0,0,0,.25)}
 .blk.sec{margin-top:0}
 .wv{text-align:center;color:var(--ac);font-weight:600;margin-top:2px}
@@ -239,7 +241,7 @@ function weekDates(){
 }
 function mailAuthor(){const a=['tinyvel.sellam','gmail.com'].join('@');location.href='mailto:'+a+'?subject='+encodeURIComponent('TORA '+VERSION)}
 function showWelcome(){
-  SCREEN='welcome';scr('Parachat Hachavoua','',{welcome:true});
+  SCREEN='welcome';scr('Houmach','',{welcome:true});
   $('#m').innerHTML='<div class="wl"><div class="wv">Version '+VERSION+'</div><div class="wdt" id="wkw"></div>'
    +'<button class="hb ent" onclick="go(showHome)">Entrée</button>'
    +'<h2>Objectif</h2><p>Étudier chaque jour la paracha de la semaine (<i>Chnayim mikra ve’ehad targoum</i>) : texte hébreu, Targoum Onkelos et Rachi, avec un accès facilité aux autres commentateurs.</p>'
@@ -253,11 +255,11 @@ function openGD(){if($('#gd').style.display!='flex')history.pushState({},'');doc
 function closeGD(){$('#gd').style.display='none'}
 function showHome(){
   SCREEN='home';scr('Étude de la Torah','',{});
-  $('#m').innerHTML='<button class="hb" onclick="openCF()">⚙ Commentateurs favoris<small id="cfs"></small></button>'
-   +'<button class="hb" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
-   +'<button class="hb" onclick="go(openDbl)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
-   +'<button class="hb" onclick="go(showBooks)">📚 Houmach<small>Les cinq livres et leurs parachiot</small></button>'
-   +'<button class="hb" onclick="openBM()">🔖 Marque-pages<small id="bmh"></small></button>';
+  $('#m').innerHTML='<button class="hb rel" onclick="openCF()">⚙ Commentateurs favoris<small id="cfs"></small></button>'
+   +'<button class="hb rel" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
+   +'<button class="hb rel" onclick="go(openDbl)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
+   +'<button class="hb rel" onclick="go(showBooks)">📚 Houmach<small>Les cinq livres et leurs parachiot</small></button>'
+   +'<button class="hb rel" onclick="openBM()">🔖 Marque-pages<small id="bmh"></small></button>';
   wkSub();updBm();updCF();
 }
 function wkSub(){
