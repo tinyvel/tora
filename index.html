@@ -105,7 +105,27 @@ header{position:relative}
 .hb.rel{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .hb.rel:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
 .hb.ent:active{transform:translateY(3px);box-shadow:0 1px 0 #a0a0a0,0 2px 4px rgba(0,0,0,.25)}
-.blk.sec{margin-top:0}
+.blk.sec{margin-top:.9rem}
+#tw{position:fixed;inset:0;background:var(--bg);z-index:22;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.twb{display:flex;align-items:center;gap:2px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--bd);color:var(--ac)}
+.twb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.twi{font-size:1.3rem;padding:7px 6px;line-height:1;cursor:pointer;opacity:.4}
+.twi.on{opacity:1}
+.twb,.ohh{position:relative;z-index:1;background:linear-gradient(180deg,var(--card),var(--bg));box-shadow:0 3px 7px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.cpi{width:1.5rem;height:1.5rem;display:block;background:url(data:image/png;base64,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a6xfv94zTdOO4xitVtmzqgaDkEgVYwpLkunazCPAMHgURo1XUAjByuUyZTKZznfffXf4jjvuGPng/fe7Hds++eqrrwrXdaftOzLGqFnJ0mbK4pwzJibuWbR1px6WUool8sgqRFcoFNDR0dE9ODh4ev369WO7d+/u1XX95GuvvZZjjJlKqbogEBErFovz3xKbrTIAQCaTCTo6OnwhBFVYPlENWrp0afrgwYND69atk7t27eryfb+wbNmyIAxDVpsKSimWzWaDW265xXEcx47j+LsNQBzHijGmv/TSS6m+vr6xMAzPCpM4jpHNZrVUKsU459rg4GDn4ODgdDOT27dvz9999912Pp+n7yQABCIAvLu7WxCRd+jQoc5p5JWq/LvPObdSqRTbuHGjMAwDtangOI557bXXaq7rNvQM5w0AwTmFYcifeuqpzNq1a0cquT+dHDPGUC6X2UMPPdSj67rctGkTHMcRcRyfAQARWePj46j9/DsFAGMMUko4juOsWLHCaTRQIoKmaSgWizBNM4rjmA0NDcG27XoTJSEENE1jjXzDjABQBChFJCVhpiIgFUEoOms8cRxToVBoyttrmgbXdVUlGmzbZvUAICLWiPxmBYBtMsbbNWYFNGMjJBQBjtAtg50VCUKIpry9EAKcT2iplBJjY2NuEAR6db+CiKDrOnccR29mk7YpANSEOeF/+N9o/L/+rZR3R2KhzTB5FAF2RkRffh2lkyptVvVEAgTl83nz+uuvN6v5oQpQf9euXcMrVqzoKRaLranARD9ARVJKDOw92Taw96TVYjGkAwilYnK2D0gmrPr6+gq1PUsiYqlUyk+lUkYzdYPWoN2MUqmEdevW6V999dVIsTgOxtisq7KJ0FWys7OTr169OlcqlZC00WdKniyTyUT79++3Hcfh1RyglGK6rqc450bLMsgYY77vY8mSJW1btmyxiZRkjM9il+vbFl1Spwvf93XXdSu5S40mXTuR5DODT1yTAHDOoZRCFEXQNA0tq0BiR+E4js4511sJ28rzlFIwTRPNFixKKYyPj9frEDNd1+vqfaWJ2lIKVKQnn88He/bsOV0ul3nti5rKM01TQogzNLDZ/qKUEh0dHbj55pt7bNuuHi/19PR4tm2LSmVY6UgD4KVSSa80W1rpCFF7ezu2bduWf/7559MArClju5Hzbe1yt2/ffvKBBx64sFAoEOecisWi9sQTT+QNw5jcMU6iiyzLYo8++qjZ19eXCYKAWuKAUqmEVatWpY8fPw7f98/YhYjjWAVBEDdNALNzi5TL5djy5ctzCamBc44oirTdu3fnpgDX7+/vLy5evDjjeV5rKhAEARYvXpx++eWXFRHVblSSUormes+gTnNTeJ4nwjAEY4xJKZlt2+GOHTtOWZbFqkNdKYW2tjZccsklCxKVYS2ToOd55LouZxMSULeeP6eVY2J0dF2f/N00Terv71+USqXOIMEKyZbLZbTsA6r7dJp2flsHURSdBUqxWIyiKDqrGkwksqmmYVNdYU3TyHVdGccxn48Vr5Ey0jSNHMc5g9UZY0ilUnq9CAjDEEmLvXUVyOVyGBwcHH388cc1IkrRxHWu2L428mIAZJqmt3PnTtx0003dpVKJGGMIggBffPHF/yXVIKvIoJRSLViwoC2bzWbnrhhSqpnipXKgScwVAEopM9mbVFJKr6LzQghyXddcu3btBThzd5gAYNGiRacPHToUCSGMikTOVgVYoVDAmjVrOleuXCmllHy6VnRlm3xu+Y+YpmmpdDrdViwWIYRgSVrK2267bUTTtMmzycnJMVq2bJnQNI23bISqrDBLpVLngwUraIswDCdVQErJUqlUtHXr1kwqleJRFFXbE1JKmaVSiTezk9RsClDtSYx5baAmG5214OTzeScMQ1anI1RrjVtTgaT1VM8IzdfkRblcZrX5bJomGYbBqqvB2g4SETEhBOHskyRNqQBs28axY8dKO3fuhOd5mM8wqFjhbDaLRx55hPf29joVolNKoVAoeGEYTpnryfE5r1AoCADC9/14ptUgpdNpHDhwoLhly5apiqH5uMqXXXZZ8cEHH3ROnz4NTdOoUCiYK1euNJtIXys5FfJbz/OG0cQpsbNU4P7778+1t7fny+WyV1vWnusIiOOYZbNZuWrVqgXFYrESgYyIlOu6X2OaY7BVRPp7AE+jztkGrYkBIJPJWA8//PDC80WCSbhDKQXOecVv5C+66KJrDMNwK4c2p/r/Y8eOBVOZtaY7QkNDQ2q+Vr5eWa5pWu1GKCml/JrJTRcFrF60NFsMIZ1O87k6lDDTKwiCut4+CAJRNTlq4FJp1j4AgDp69OjI+Ph41Mwmxlwr4ZIlS3LZbNapc1y+emKzCk+tQT+Ourq6sHXr1qEnn3yyHRM9/XmdPAB+8cUXn/r000+5pmlzrkINSTAMQ1x66aXWVVddNeJ5HgfAGhUYc3UJIRAEgVq9ejU459q5eG9DGSyXy1i+fHn2ww8/tBqdGT5XTtAwDDMIgnPSi2jYFuecw3VdCCGsZrz1ubhc150YbBMbHXMFAHHOJ88Ha5qG8+UBqicuhEDVmWU6JwD4vk8ARLlc1srlcmwYBj8Xp8VnkwpEBNd1ozAMTczRlz7rzcoAcATA0p6enpJhGHS+DFC9povneXx0dDSNie8L3zadxs+qDZf8vBYT38Ck7+j9GYDLasY8q+v/AbvCg/vX0IBuAAAAAElFTkSuQmCC) center/contain no-repeat}
+.twi.cp{opacity:1;padding:7px 6px}
+@media(prefers-color-scheme:dark){.cpi{filter:drop-shadow(0 0 1px #fff)}}
+#zr{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:24;display:none;background:var(--ac);color:var(--bg);border:0;border-radius:20px;padding:9px 14px;font-size:.9rem;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+#twpn.on,#ohpn.on{text-shadow:0 0 10px #ffc83d}
+#tw .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
+#twHe{direction:rtl;text-align:right;font:1.3rem/2 "Noto Serif Hebrew","Frank Ruhl Libre","SBL Hebrew","Times New Roman",serif;border-bottom:2px solid var(--ac)}
+#twTr{font-size:1.05rem;line-height:1.7}
+#twHe p,#twTr p{margin:0 0 .6em}
+#twTr textarea{width:100%;min-height:10em;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}
+#twa{display:none;gap:10px;padding:8px 14px;border-top:1px solid var(--bd)}
+#twa button{flex:1;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:10px;padding:9px;font-size:.95rem}
+#twn{display:block;color:var(--mu);font-size:.72rem;padding:6px 14px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)}
+main,#twHe,#twTr,#ohHe,#ohFr,#pop .o,#pop .f{zoom:var(--z,1)}
 .wv{text-align:center;color:var(--ac);font-weight:600;margin-top:2px}
 .wdt{text-align:center;color:var(--mu);font-size:.9rem;margin:4px 0 10px;min-height:1.3em}
 .wl h2{color:var(--ac);font-size:1.05rem;margin:1.2em 0 .3em}
@@ -131,9 +151,9 @@ header{position:relative}
 <header><button id="back" onclick="history.back()">‹ Retour</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><div id="lnk"><a id="bmb" onclick="openBM()">🔖 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></div></header>
 <div id="days"></div>
 <main id="m"><div id="msg">Chargement…</div></main>
-<footer id="bk"><a onclick="exportC()">⬇ Sauvegarder mes notes, corrections et marque-pages</a><a onclick="importC()">⬆ Restaurer</a></footer>
+<footer id="bk"><a onclick="exportC()">⬇ Sauvegarder mes notes, corrections et marque-pages</a><a onclick="importC()">⬆ Restaurer</a><a onclick="setZ(1,true);toast('Taille du texte : 100 %')">🔠 Taille du texte : 100 %</a></footer>
 <div id="pop"><button class="x" onclick="closePop()" aria-label="Fermer">×</button><div class="o"></div><div class="f"></div><textarea id="ed"></textarea><div id="act"><button id="b1"></button><button id="b2"></button></div><small id="nt">Traduction automatique – à vérifier</small></div>
-<div id="oh"><div class="ohh"><b id="oht"></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="ohHe"></div><div class="ohp" id="ohFr"></div><div id="oha"><button id="oc1"></button><button id="oc2"></button></div><small id="ohn"></small></div>
+<div id="oh"><div class="twb"><b id="oht"></b><span class="twi" data-l="fr" title="Français">🇫🇷</span><span class="twi" data-l="en" title="English">🇬🇧</span><span class="twi cp" id="ohcp" title="Copier le texte et la traduction"><span class="cpi"></span></span><span class="twi" id="ohpn" title="Ma note">✒️</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="ohHe"></div><div class="ohp" id="ohFr"></div><div id="oha"><button id="oc1"></button><button id="oc2"></button></div><small id="ohn"></small></div>
 <div id="bm"><div class="ohh"><b>Marque-pages</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="bml"></div></div>
 <div id="cf"><div class="ohh"><b>⚙ Commentateurs favoris</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="cfc"></div></div>
 <div id="gd"><div class="ohh"><b>Guide rapide · v<span class="gv"></span></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="gdc">
@@ -174,9 +194,11 @@ header{position:relative}
 <li>Une connexion internet est nécessaire.</li>
 <li>Certaines parachiot doubles n’ont pas le découpage en 7 blocs.</li></ul>
 </div></div>
+<div id="tw"><div class="twb"><b id="twt"></b><span class="twi" data-l="fr" title="Français">🇫🇷</span><span class="twi" data-l="en" title="English">🇬🇧</span><span class="twi cp" id="twcp" title="Copier le texte et la traduction"><span class="cpi"></span></span><span class="twi" id="twpn" title="Ma note">✒️</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="twHe"></div><div class="ohp" id="twTr"></div><div id="twa"><button id="tw1"></button><button id="tw2"></button></div><small id="twn"></small></div>
+<button id="zr" onclick="setZ(1,true);toast('Taille du texte : 100 %')">🔠 100 %</button>
 <div id="toast"></div>
 <script>
-const VERSION='0.8.2 bêta';
+const VERSION='0.9.1 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -221,6 +243,7 @@ function scr(t,sub,o){
 function go(fn,...a){history.pushState({},'');return fn(...a)}
 window.addEventListener('popstate',()=>{
   if($('#pop').style.display=='block'){closePop();history.pushState({},'');return}
+  if($('#tw').style.display=='flex'){closeTW();return}
   if($('#cf').style.display=='flex'){closeCF();return}
   if($('#gd').style.display=='flex'){closeGD();return}
   if($('#bm').style.display=='flex'){closeBM();return}
@@ -587,7 +610,7 @@ function updLamps(){
 $('#b1').onclick=()=>{
   if(MODE=='note'){const v=$('#ed').value.trim(),s=store();
     if(v)s[NK]=v;else delete s[NK];
-    if(put(s)){updLamps();closePop()}return}
+    if(put(s)){updLamps();closePop();updTwPen()}return}
   if(MODE=='edit'){
     const v=$('#ed').value.trim(),s=store();
     if(v)s['ra:'+CTX.id]=v;else delete s['ra:'+CTX.id];
@@ -598,7 +621,7 @@ $('#b1').onclick=()=>{
   }
 };
 $('#b2').onclick=()=>{
-  if(MODE=='note'){const s=store();delete s[NK];if(put(s)){updLamps();closePop()}return}
+  if(MODE=='note'){const s=store();delete s[NK];if(put(s)){updLamps();closePop();updTwPen()}return}
   if(MODE=='edit')setAct(PREV);
   else{const s=store();delete s['ra:'+CTX.id];if(put(s))rashi(CTX.card)}
 };
@@ -643,14 +666,15 @@ function ohRender(){
     F.append(f);linkRefs(f,OHC.card.dataset.id);
   });
 }
-async function openOH(card,K){
-  if($('#oh').style.display!='flex')history.pushState({},'');
-  K=K||'oh';const NAME=(COMM[K]||{}).n||'Or HaChaïm';$('#oha').style.display=LANG=='en'?'none':'flex';
+let OHL='fr';const trL=s=>tr(s,undefined,OHL);
+async function openOH(card,K,lang){
+  const was=$('#oh').style.display=='flex';if(!was)history.pushState({},'');if(lang)OHL=lang;else if(!was)OHL=LANG;
+  K=K||'oh';const NAME=(COMM[K]||{}).n||'Or HaChaïm';$('#oha').style.display=OHL=='en'?'none':'flex';
   clearAl();
   const heL=JSON.parse(card.dataset[K]||'[]'),enL=JSON.parse(card.dataset[K+'en']||'[]');
   const same=enL.length&&enL.length===heL.length;
   const groups=same?heL.map((h,i)=>({he:[h],en:[enL[i]]})):[{he:heL,en:enL}];
-  $('#oht').textContent=NAME+' · '+card.dataset.id;
+  $('#oht').textContent=NAME+' · '+lbl(card.dataset.id);
   const H=$('#ohHe'),F=$('#ohFr');H.innerHTML='';F.innerHTML='';
   groups.forEach((g,i)=>{
     const h=document.createElement('div');h.className='pa';h.dataset.i=i;
@@ -661,7 +685,8 @@ async function openOH(card,K){
   const ctx=OHC={card,K,groups,texts:groups.map(()=>''),key:'c'+K+':'+card.dataset.id,corr:false};
   const hint=' Appui sur un mot : mise en évidence approximative de son équivalent.';
   $('#oh').style.display='flex';H.scrollTop=0;F.scrollTop=0;
-  const corr=LANG=='fr'&&store()[ctx.key];
+  document.querySelectorAll('#oh .twb [data-l]').forEach(x=>x.classList.toggle('on',x.dataset.l==OHL));updTwPen();
+  const corr=OHL=='fr'&&store()[ctx.key];
   if(Array.isArray(corr)&&corr.length==groups.length){
     ctx.texts=corr.slice();ctx.corr=true;ohRender();ohAct('view-corr');
     $('#ohn').textContent='Traduction corrigée par vous (enregistrée sur cet appareil).'+hint;return;
@@ -671,11 +696,11 @@ async function openOH(card,K){
   $('#ohn').textContent=(nEn==0?'Pas d’anglais sur Sefaria pour ce passage – français : traduction automatique de l’hébreu.'
     :nEn==enL.length?'Français : traduction automatique de l’anglais de Sefaria ('+card.dataset[K+'v']+').'
     :'Français : traduction automatique de l’anglais de Sefaria quand il existe, sinon de l’hébreu.')+hint;
-  if(LANG=='en')$('#ohn').textContent='English: Sefaria translation where available, otherwise automatic translation of the Hebrew. Tap a word to highlight its counterpart.';
+  if(OHL=='en')$('#ohn').textContent='English: Sefaria translation where available, otherwise automatic translation of the Hebrew. Tap a word to highlight its counterpart.';
   await Promise.all(groups.map(async(g,i)=>{
     const f=F.querySelector('.pa[data-i="'+i+'"]');
     try{
-      const e=g.en.join('\n').trim();const txt=e?await tr(e,'en'):await tr(g.he.map(x=>K=='tt'?x.split(/<br\s*\/?>/i).map(plain).filter(Boolean).join('\n'):plain(x)).join('\n'));
+      const e=g.en.join('\n').trim();const txt=e?await tr(e,'en',OHL):await trL(g.he.map(x=>K=='tt'?x.split(/<br\s*\/?>/i).map(plain).filter(Boolean).join('\n'):plain(x)).join('\n'));
       if(OHC!==ctx)return;
       ctx.texts[i]=txt;f.innerHTML='';
       txt.split('\n').forEach(line=>{const p=document.createElement('p');wrapFr(p,line);f.append(p)});linkRefs(f,card.dataset.id);
@@ -689,7 +714,7 @@ $('#oc1').onclick=()=>{
     if(ts.some(Boolean)){s[OHC.key]=ts;OHC.corr=true}else{delete s[OHC.key];OHC.corr=false}
     if(!put(s))return;
     if(OHC.corr){OHC.texts=ts;ohRender();ohAct('view-corr');$('#ohn').textContent='Traduction corrigée par vous (enregistrée sur cet appareil).'}
-    else openOH(OHC.card,OHC.K);
+    else openOH(OHC.card,OHC.K,OHL);
     return;
   }
   if(!OHC.texts.every(Boolean)){toast('Traduction en cours…');return}
@@ -700,7 +725,7 @@ $('#oc1').onclick=()=>{
 $('#oc2').onclick=()=>{
   if(!OHC)return;
   if(OHM=='edit'){ohRender();ohAct(OHC.corr?'view-corr':'view-auto');return}
-  const s=store();delete s[OHC.key];if(put(s))openOH(OHC.card,OHC.K);
+  const s=store();delete s[OHC.key];if(put(s))openOH(OHC.card,OHC.K,OHL);
 };
 function closeOH(){$('#oh').style.display='none';clearAl()}
 function clearAl(){document.querySelectorAll('#oh .w').forEach(w=>w.classList.remove('src','al','ap'))}
@@ -722,12 +747,12 @@ async function align(w){
   try{
     let cand;
     if(fromHe){
-      const t=nf(await tr(w.textContent));
+      const t=nf(await trL(w.textContent));
       const toks=t.split(/[^a-z0-9]+/).filter(x=>x.length>=3&&!STOP.has(x));
       cand=theirs.map((x,j)=>[j,x]).filter(([j,x])=>{const a=nf(x.textContent);
         return toks.some(c=>a===c||(a.length>=4&&c.length>=4&&(a.startsWith(c.slice(0,5))||c.startsWith(a.slice(0,5)))))});
     }else{
-      const t=await tr(w.textContent,LANG,'iw');
+      const t=await tr(w.textContent,OHL,'iw');
       const set=new Set(t.split(/\s+/).map(hb).filter(x=>x.length>=2).flatMap(forms));
       cand=theirs.map((x,j)=>[j,x]).filter(([j,x])=>forms(hb(x.textContent)).some(f=>set.has(f)));
     }
@@ -817,11 +842,8 @@ document.addEventListener('click',e=>{
     if(w&&!String(getSelection()).trim()){if(w.closest('#oh'))align(w);else showPop(w.textContent,[w])}
     return}
   const card=t.closest('.v'),k=t.dataset.k;
-  if(k=='v'){const b=card.querySelector('.he'),ws=[...b.querySelectorAll('.w')];
-    const ev=card.dataset.ven;
-    if(ev)showPop(b.textContent,ws,'Traduction anglaise de Sefaria ('+card.dataset.venT+') traduite automatiquement en français – à vérifier',ev,'en');
-    else showPop(b.textContent,ws,'Pas de traduction anglaise sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier')}
-  else rashi(card);
+  if(k=='v')openTW({kind:'v',id:card.dataset.id,label:lbl(card.dataset.id),card,en:card.dataset.ven,enV:card.dataset.venT});
+  else openTW({kind:'ra',id:card.dataset.id,label:'Rachi · '+lbl(card.dataset.id),card,en:card.dataset.en,enV:card.dataset.env});
 });
 /* ---------- Références bibliques cliquables ---------- */
 const HV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
@@ -941,10 +963,115 @@ async function openRef(ref){
     let en=[].concat(d.text||[]).flat(9).map(plain).filter(Boolean).join(' ');
     if((en.match(/[\u05D0-\u05EA]/g)||[]).length>(en.match(/[A-Za-z]/g)||[]).length)en='';
     if(!he)throw new Error('texte vide');
-    showPop(he,[],en?'Traduction anglaise de Sefaria ('+(d.versionTitle||'Sefaria')+') traduite automatiquement en français – à vérifier':'Pas de traduction anglaise sur Sefaria pour ce verset – traduction automatique de l’hébreu, à vérifier',en,'en');
-    $('#nt').textContent=lb+' · '+$('#nt').textContent;
+    openTW({kind:'ref',id:ref,label:lb,he,en,enV:d.versionTitle||'Sefaria'});
   }catch(e){toast('Verset introuvable : '+lb)}
 }
+
+/* ---------- Fenêtre de traduction à la demande ---------- */
+let TW=null;
+const twKey=()=>TW&&((TW.kind=='ra'?'nr:':'nv:')+TW.id);
+function updTwPen(){const e=$('#twpn');if(e)e.classList.toggle('on',!!(TW&&store()[twKey()]));const o=$('#ohpn');if(o)o.classList.toggle('on',!!(OHC&&store()['n'+OHC.K+':'+OHC.card.dataset.id]))}
+function openTW(o){
+  if($('#tw').style.display!='flex')history.pushState({},'');
+  closePop();
+  const t=TW=Object.assign({lang:LANG,mode:'view',trText:'',corrOn:false,tok:0},o);
+  $('#twt').textContent=t.label;
+  const H=$('#twHe');H.innerHTML='';
+  if(t.card){
+    const src=t.card.querySelector(t.kind=='ra'?'.ra':'.he'),cl=src.cloneNode(true);
+    cl.querySelectorAll('.lrow,.lab').forEach(x=>x.remove());
+    t.heText=t.kind=='ra'?[...src.querySelectorAll('p')].map(p=>p.textContent).join('\n'):src.textContent;
+    H.append(...cl.childNodes);
+  }else{
+    t.heText=t.he;
+    const d=document.createElement('div');t.he.split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;d.append(p)});wrap(d);H.append(...d.childNodes);
+  }
+  $('#tw').style.display='flex';H.scrollTop=0;$('#twTr').scrollTop=0;
+  updTwPen();twRender();
+}
+function closeTW(){$('#tw').style.display='none';TW=null}
+function twFlags(){document.querySelectorAll('#tw .twb [data-l]').forEach(x=>x.classList.toggle('on',TW&&x.dataset.l==TW.lang))}
+function twCanEdit(){return TW&&TW.kind=='ra'&&!DBL&&TW.lang=='fr'}
+async function twRender(){
+  const t=TW;if(!t)return;const tok=++t.tok,T=$('#twTr');
+  t.mode='view';twFlags();T.innerHTML='<p>…</p>';$('#twa').style.display='none';
+  const corr=t.lang=='fr'&&t.kind=='ra'?store()['ra:'+t.id]:null;
+  let txt,note;
+  if(corr){txt=corr;note='Correction personnelle (enregistrée sur cet appareil)'}
+  else{
+    try{txt=await tr(t.en||t.heText,t.en?'en':undefined,t.lang)}catch(e){txt='Traduction indisponible ('+e.message+')'}
+    if(TW!==t||t.tok!=tok)return;
+    note=t.lang=='en'
+      ?(t.en?'English translation from Sefaria ('+(t.enV||'Sefaria')+')':'Automatic translation from Hebrew – to be checked')
+      :(t.en?'Traduction anglaise de Sefaria ('+(t.enV||'Sefaria')+') traduite automatiquement en français – à vérifier':'Pas de traduction anglaise sur Sefaria – traduction automatique de l’hébreu, à vérifier');
+  }
+  t.trText=txt;t.corrOn=!!corr;t.note=note;twPaint();
+}
+function twPaint(){
+  const t=TW;if(!t)return;const T=$('#twTr'),E=t.mode=='edit';
+  T.innerHTML='';
+  if(E){const ta=document.createElement('textarea');ta.value=t.trText;T.append(ta)}
+  else{t.trText.split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;T.append(p)});linkRefs(T)}
+  $('#twn').textContent=E?'Modification de la traduction – enregistrée sur cet appareil':t.note;
+  const a=$('#twa'),ce=twCanEdit();a.style.display=ce?'flex':'none';
+  $('#tw1').textContent=E?'Enregistrer':(t.corrOn?'✎ Modifier':'✎ Corriger');
+  const b=$('#tw2');b.style.display=(E||t.corrOn)?'':'none';b.textContent=E?'Annuler':'↺ Rétablir l’automatique';
+}
+document.querySelectorAll('#tw .twb [data-l]').forEach(x=>x.onclick=()=>{if(!TW||TW.lang==x.dataset.l)return;TW.lang=x.dataset.l;twRender()});
+$('#tw1').onclick=()=>{
+  const t=TW;if(!t)return;
+  if(t.mode=='edit'){
+    const v=$('#twTr textarea').value.trim(),s=store();
+    if(v)s['ra:'+t.id]=v;else delete s['ra:'+t.id];
+    if(put(s))twRender();return;
+  }
+  if(!t.trText||t.trText=='…')return;
+  t.mode='edit';twPaint();
+};
+$('#tw2').onclick=()=>{
+  const t=TW;if(!t)return;
+  if(t.mode=='edit'){t.mode='view';twPaint();return}
+  const s=store();delete s['ra:'+t.id];if(put(s))twRender();
+};
+async function copyText(x){
+  try{await navigator.clipboard.writeText(x)}
+  catch(e){const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast('Copié dans le presse-papiers');
+}
+$('#twcp').onclick=()=>{
+  const t=TW;if(!t)return;
+  const tx=t.mode=='edit'?$('#twTr textarea').value:t.trText;
+  copyText(t.label+'\n\n'+t.heText+'\n\n'+tx);
+};
+$('#twpn').onclick=()=>{if(TW)note({dataset:{id:TW.id}},TW.kind=='ra'?'nr':'nv')};
+
+document.querySelectorAll('#oh .twb [data-l]').forEach(x=>x.onclick=()=>{if(OHC&&OHL!=x.dataset.l)openOH(OHC.card,OHC.K,x.dataset.l)});
+$('#ohcp').onclick=()=>{
+  if(!OHC)return;
+  const he=[...$('#ohHe').querySelectorAll('.pa')].map(p=>[...p.querySelectorAll('p')].map(x=>x.textContent).join('\n')).join('\n\n');
+  const ta=[...$('#ohFr').querySelectorAll('textarea')];
+  const tx=ta.length?ta.map(t=>t.value).join('\n\n'):OHC.texts.filter(Boolean).join('\n\n');
+  copyText($('#oht').textContent+'\n\n'+he+'\n\n'+tx);
+};
+$('#ohpn').onclick=()=>{if(OHC)note({dataset:{id:OHC.card.dataset.id}},'n'+OHC.K)};
+/* ---------- Zoom du texte (pincement à deux doigts) ---------- */
+let Z=1;try{Z=parseFloat(localStorage.getItem('tora-zoom'))||1}catch(e){}
+function setZ(z,save){Z=Math.min(3,Math.max(.7,z));document.documentElement.style.setProperty('--z',Z);{const e=$('#zr');if(e)e.style.display=Math.abs(Z-1)>.02?'block':'none'}if(save){try{localStorage.setItem('tora-zoom',Z)}catch(e){}}}
+setZ(Z);
+let PZ=null;
+const dist2=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+document.addEventListener('touchstart',e=>{
+  if(e.touches.length==2){clearTimeout(T.tm);T.on=false;PZ={d:dist2(e.touches),z:Z,cy:(e.touches[0].clientY+e.touches[1].clientY)/2}}
+  else if(e.touches.length>2)PZ=null;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!PZ||e.touches.length!=2)return;
+  const m=$('#m'),top0=m.getBoundingClientRect().top+window.scrollY,old=Z;
+  setZ(PZ.z*dist2(e.touches)/PZ.d,false);
+  const k=Z/old;
+  if(k!=1&&!document.querySelector('#tw[style*="flex"],#oh[style*="flex"]'))window.scrollTo(0,top0+(window.scrollY+PZ.cy-top0)*k-PZ.cy);
+},{passive:true});
+document.addEventListener('touchend',e=>{if(PZ&&e.touches.length<2){PZ=null;setZ(Z,true);toast('Taille du texte : '+Math.round(Z*100)+' %')}});
 
 /* ---------- Commentateurs favoris ---------- */
 let CFS={v:[],r:[]};
