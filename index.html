@@ -43,7 +43,7 @@ main{max-width:760px;margin:0 auto;padding:0 10px}
 padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:26;display:none;max-height:45vh;overflow:auto;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
 #pop .o{direction:rtl;font:1.2rem "Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif;color:var(--ac);margin-bottom:6px}
 #pop .f{font-size:1.1rem;line-height:1.5;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
-#pop small{display:block;color:var(--mu);margin-top:8px;font-size:.7rem}
+#pop small{display:block;color:var(--mu);margin-top:8px;font-size:.7rem;white-space:pre-line}
 #pop .x{position:absolute;top:6px;right:10px;border:0;background:none;color:var(--mu);font-size:1.6rem}
 #ed{display:none;width:100%;min-height:28vh;font:1.05rem/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}
 #act{display:none;gap:10px;margin-top:10px}
@@ -102,6 +102,7 @@ header{position:relative}
 .wl{padding:4px 4px 10px}
 .hb.ent{text-align:center;font-weight:600;color:#333;background:linear-gradient(#f6f6f6,#d8d8d8);border:1px solid #b5b5b5;border-radius:12px;box-shadow:0 4px 0 #a0a0a0,0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .rf{color:var(--ac);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.lz{color:var(--ac);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .hb.rel{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .hb.rel:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
 .spl{display:block;width:50%;padding:0;border:0;background:none;margin:14px auto 8px}
@@ -246,7 +247,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkn" onclick="history.back()"></div><div id="nw"><div class="twb"><b id="nwt">📝 Mes notes personnelles</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="nwl"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.14 bêta';
+const VERSION='0.15 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -492,6 +493,7 @@ async function load(i){
     const getR=async n=>{try{const d=await j(API+'texts/'+encodeURIComponent(n)+'?context=0&commentary=0&pad=0');
       return {he:[].concat(d.he||[]),en:[].concat(d.text||[]),v:d.versionTitle||'Sefaria'}}catch(e){return {he:[],en:[],v:''}}};
     const FV=DBL?[]:favs('v'),FR=DBL?[]:favs('r'),FAV=[...FV,...FR];
+    const LZ=await laazData();
     const out=document.createDocumentFragment();
     for(let c=c1;c<=c2;c++){
       const [hr,ta,rr,...cm]=await Promise.all([getR(book+' '+c),get('Onkelos '+book+' '+c),getR('Rashi on '+book+' '+c),...FAV.map(async k=>{let x=await getR(COMM[k].t(book,c));if(!x.he.length&&COMM[k].t2)x=await getR(COMM[k].t2(book,c));return x})]);
@@ -519,6 +521,7 @@ async function load(i){
         const r=[].concat(ra[v-1]||[]).flat(9).filter(Boolean);
         if(r.length)card.append(blk('ra','Rachi',r.map(x=>'<p>'+x+'</p>').join('')));
         {let el=null;try{el=JSON.parse(card.dataset.enl||'null')}catch(e){}linkRefs(card.querySelector('.ra'),card.dataset.id,el&&el.length?el:card.dataset.en)}
+        linkLaaz(card,LZ);
         {const row=DBL?null:card.querySelector('.ra .lrow');if(row)row.insertAdjacentHTML('beforeend',FR.map(btn).join(''))}
         out.append(card);
       }
@@ -667,7 +670,7 @@ let CTX=null,MODE='none',PREV='none';
 function setAct(m){
   MODE=m;const ed=$('#ed'),f=$('#pop .f'),b1=$('#b1'),b2=$('#b2');
   const E=m=='edit'||m=='note';ed.style.display=E?'block':'none';f.style.display=E?'none':'block';
-  if(m!='note')$('#pop .o').style.direction='';
+  if(m!='note'){$('#pop .o').style.direction='';$('#pop .o').style.fontStyle=''}
   $('#act').style.display=m=='none'?'none':'flex';
   b2.style.display=m=='view-auto'?'none':'';
   b1.textContent=E?'Enregistrer':(m=='view-corr'?'✎ Modifier':'✎ Corriger');
@@ -928,6 +931,7 @@ async function goBM(b){
 /* ---------- Clic sur la référence du verset ou sur « Rachi » : traduction intégrale ---------- */
 document.addEventListener('click',e=>{
   if(Date.now()-LP<800)return;
+  const lz=e.target.closest('.lz');if(lz&&!String(getSelection()).trim()){showLaaz(lz);return}
   const rf=e.target.closest('.rf');if(rf&&rf.dataset.ref&&!String(getSelection()).trim()){openRef(rf.dataset.ref);return}
   const oh=e.target.closest('.ohb');if(oh){openOH(oh.closest('.v'),oh.dataset.c);return}
   const l=e.target.closest('.lamp');if(l){note(l.closest('.v'),l.dataset.n);return}
@@ -1046,6 +1050,54 @@ function linkRefs(root,ctx,en){
       x.a.replaceWith(frag);
     }
   }catch(e){}
+}
+/* ---------- La'azim de Rachi (Otzar La'azei Rashi, Moshe Catane) ---------- */
+let LZP=null;const LZX=[];
+function laazData(){return LZP||(LZP=fetch('laazim.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
+const lzNorm=s=>s.replace(/[\u0591-\u05C7]/g,'').replace(/[\u05F4\u201C\u201D]/g,'"').replace(/^[(\[\s]+|[)\].,:;!?\s]+$/g,'');
+const lzSk=s=>s.replace(/"/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c])).replace(/[אויה]/g,'');
+function lzDist(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++)d[i]=[i];for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
+const LZ_MARK=/^[ובכלמהש]*לע"?ז$/,LZ_SHAPE=/^[\u05D0-\u05EA]+"[\u05D0-\u05EA]+$/;
+function linkLaaz(card,LZ){
+  try{
+    const E=LZ&&LZ.v&&LZ.v[card.dataset.id];if(!E||!E.length)return;
+    const P=[...card.querySelectorAll('.ra p')].map(p=>{
+      const b=p.querySelector('b'),dh=(b?lzNorm(b.textContent.replace(/\u05BE/g,' ')):'').split(/\s+/).filter(Boolean);
+      const ts=[...p.querySelectorAll('.w')].map(w=>{const t=lzNorm(w.textContent);
+        return {w,t,mark:LZ_MARK.test(t),cand:!w.classList.contains('rf')&&!w.classList.contains('lz')&&LZ_SHAPE.test(t)&&t.replace(/"/g,'').length>=3&&!LZ_MARK.test(t)}});
+      return {dh,ts}});
+    for(const e of E){
+      const words=e.h.split(/\s+/).map(lzNorm),k=words.length,sk=words.map(lzSk);
+      const lens=sk.reduce((a,x)=>a+x.length,0),thr=lens<=3?1:lens<=7?2:3;
+      const lw=e.l.replace(/[()\[\]]/g,' ').split(/\s+/).map(lzNorm).filter(x=>x.length>=2);
+      let best=null;
+      for(const p of P){
+        const lem=p.dh.some(d=>lw.some(l=>d.includes(l)||(d.length>=3&&l.includes(d))));
+        for(let s=0;s+k<=p.ts.length;s++){
+          const win=p.ts.slice(s,s+k);if(!win.every(x=>x.cand))continue;
+          const dist=win.reduce((a,x,j)=>a+lzDist(lzSk(x.t),sk[j]),0);
+          const mk=p.ts.slice(Math.max(0,s-4),s).some(x=>x.mark)||p.ts.slice(s+k,s+k+2).some(x=>x.mark);
+          const ok=(dist<=thr&&(lens>3||mk||lem))||(mk&&lem);if(!ok)continue;
+          const sc=dist-(mk?1.5:0)-(lem?2:0);if(!best||sc<best.sc)best={sc,win};
+        }
+      }
+      if(!best)continue;
+      const ws=best.win.map(x=>x.w),i=LZX.push({e,ws})-1;
+      best.win.forEach(x=>{x.cand=false;x.w.classList.add('lz');x.w.dataset.lz=i});
+    }
+  }catch(err){}
+}
+function showLaaz(el){
+  const g=LZX[+el.dataset.lz];if(!g)return;const e=g.e;
+  setAct('none');
+  document.querySelectorAll('.w.hl').forEach(w=>w.classList.remove('hl'));
+  g.ws.forEach(w=>w.classList.add('hl'));
+  popId++;const p=$('#pop'),o=p.querySelector('.o');
+  o.textContent=e.o;o.style.direction='ltr';o.style.fontStyle='italic';
+  p.querySelector('.f').textContent=e.f;
+  $('#nt').textContent='Vieux français · la\u2019az '+e.h+' · mot commenté : '+e.l+(e.n?'\n'+e.n:'')+'\nSource : M. Catane, Otzar La\u2019azei Rashi (via Sefaria). Traduction française à vérifier.';
+  p.style.display='block';
 }
 const REFC={};
 async function openRef(ref){

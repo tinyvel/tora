@@ -1,0 +1,534 @@
+{
+"src": "Moshe Catane, Otzar La'azei Rashi (Jérusalem, 1988), via Sefaria. Traductions françaises établies à partir des gloses hébraïques de Catane : à vérifier.",
+"v": {
+"Genesis 1:2": [
+{
+"l": "תהו",
+"h": "אישטורדישו\"ן",
+"o": "estordison",
+"f": "étourdissement, stupeur, confusion"
+},
+{
+"l": "מרחפת",
+"h": "אקוביטי\"ר",
+"o": "acoveter",
+"f": "couvrir"
+}
+],
+"Genesis 1:11": [
+{
+"l": "דשא",
+"h": "אירבידי\"ץ",
+"o": "erbediz",
+"f": "herbes, ensemble des herbages"
+}
+],
+"Genesis 1:24": [
+{
+"l": "רמש ושרץ",
+"h": "קונמוברי\"ש",
+"o": "conmovres",
+"f": "qui grouillent, qui remuent",
+"n": "Catane écarte la lecture « conbres » (vipères) : il s'agit d'une forme du verbe conmovres, un mouvement intérieur et invisible."
+}
+],
+"Genesis 1:27": [
+{
+"l": "צלם",
+"h": "קוי\"ן",
+"o": "coin",
+"f": "coin, monnaie (l'empreinte frappée sur le flan)",
+"n": "Le mot désigne en général le coin qui sert à frapper la monnaie."
+}
+],
+"Genesis 3:24": [
+{
+"l": "להט",
+"h": "למ\"א",
+"o": "lame",
+"f": "lame"
+}
+],
+"Genesis 4:18": [
+{
+"l": "ילד",
+"h": "ניישטר\"א",
+"o": "neistre",
+"f": "naître (aussi : enfanter)"
+},
+{
+"l": "זריעת האיש",
+"h": "איניינדרי\"ר",
+"o": "enjendrer",
+"f": "engendrer",
+"n": "Le la'az apparaît deux fois dans le paragraphe."
+}
+],
+"Genesis 4:23": [
+{
+"l": "פצעי",
+"h": "נברידור\"א",
+"o": "navredure",
+"f": "blessure",
+"n": "Les imprimés donnent « macadure », sûrement fautif ; on peut y voir maciedure (écrasement)."
+}
+],
+"Genesis 11:3": [
+{
+"l": "הבה",
+"h": "אפרייליי\"ר",
+"o": "apareilier",
+"f": "se préparer, s'apprêter"
+},
+{
+"l": "לבנים",
+"h": "טיולי\"ש",
+"o": "tiules",
+"f": "tuiles"
+}
+],
+"Genesis 14:14": [
+{
+"l": "וירק",
+"h": "ארמי\"ר",
+"o": "armer",
+"f": "armer, équiper d'armes",
+"n": "Absent des éditions courantes, mais présent dans les manuscrits et la première édition."
+},
+{
+"l": "חניכיו",
+"h": "איניציי\"ר",
+"o": "inicier",
+"f": "initier, inaugurer (consacrer ; former)",
+"n": "Darmesteter et Brandin lisent ancinier, qui devrait être ensenier (« enseigner »). Catane note que la forme inicier porte les deux sens de « inaugurer » et « former »."
+}
+],
+"Genesis 15:2": [
+{
+"l": "ערירי",
+"h": "דישאנפנטי\"ץ",
+"o": "desanfantez",
+"f": "sans enfants",
+"n": "Composé de des- (négation) et enfant ; le -z final marque le pluriel ou le cas sujet."
+}
+],
+"Genesis 19:17": [
+{
+"l": "המלט",
+"h": "אישמוציי\"ר",
+"o": "esmucier",
+"f": "se cacher, se mettre à l'abri"
+}
+],
+"Genesis 19:28": [
+{
+"l": "קיטר",
+"h": "טורק\"א",
+"o": "torche",
+"f": "torche, flambeau"
+}
+],
+"Genesis 20:16": [
+{
+"l": "ונכחת",
+"h": "אישפרובי\"ר",
+"o": "esprover",
+"f": "éprouver, mettre à l'épreuve"
+}
+],
+"Genesis 22:3": [
+{
+"l": "ויבקע",
+"h": "פינדר\"א",
+"o": "fendre",
+"f": "fendre, couper (du bois)"
+}
+],
+"Genesis 23:13": [
+{
+"l": "נתתי",
+"h": "דונא\"י",
+"o": "donai",
+"f": "je donnai",
+"n": "Rachi montre qu'en français comme en hébreu on peut mettre au passé une action pas encore accomplie, mais tenue pour faite."
+}
+],
+"Genesis 23:16": [
+{
+"l": "קנטרין",
+"h": "צינטינייר\"ש",
+"o": "centeniers",
+"f": "poids de cent mesures, pièces de cent (unités)",
+"n": "Rachi explique le mot par le midrash : Ephron exigeait des pièces de grande valeur."
+}
+],
+"Genesis 24:14": [
+{
+"l": "הכחת",
+"h": "אפרובי\"ר",
+"o": "aprover",
+"f": "prouver, montrer clairement",
+"n": "Rachi rapproche ici les différents sens de la racine « ויכח » (voir esprover, Gn 20:16)."
+}
+],
+"Genesis 24:17": [
+{
+"l": "הגמיאיני",
+"h": "הומי\"ר",
+"o": "humer",
+"f": "humer, avaler en aspirant"
+}
+],
+"Genesis 25:21": [
+{
+"l": "ויעתר",
+"h": "אינקריישמיני\"ט",
+"o": "encreisement",
+"f": "accroissement, multiplication",
+"n": "Rachi joue sur les deux sens du verbe encreistre : « croître » et « importuner ». Ici : multiplier jusqu'à l'excès, c'est-à-dire supplier de toutes ses forces."
+}
+],
+"Genesis 25:25": [
+{
+"l": "אדרת",
+"h": "פלוקייד\"א",
+"o": "flocheide",
+"f": "étoffe de laine"
+}
+],
+"Genesis 26:14": [
+{
+"l": "עבדה",
+"h": "אובריינ\"א",
+"o": "ovreine",
+"f": "ensemble des travaux",
+"n": "Nom collectif, par opposition à oevre, « un seul travail »."
+}
+],
+"Genesis 26:21": [
+{
+"l": "שטנה",
+"h": "נוישימינ\"ט",
+"o": "nuisement",
+"f": "dommage, préjudice"
+}
+],
+"Genesis 30:20": [
+{
+"l": "יזבלני",
+"h": "הירבירייריא\"ה",
+"o": "herberjerie",
+"f": "hébergement, gîte",
+"n": "Dans l'ouvrage de Catane, la forme latine et le sens sont intervertis pour cette entrée."
+}
+],
+"Genesis 30:32": [
+{
+"l": "נקד",
+"h": "פוינטור\"א",
+"o": "pointure",
+"f": "pointillé, ensemble de points",
+"n": "Nom collectif désignant beaucoup de points rassemblés en un même endroit."
+},
+{
+"l": "חום",
+"h": "רו\"ש",
+"o": "ros",
+"f": "roux, rouge"
+}
+],
+"Genesis 30:37": [
+{
+"l": "לבנה",
+"h": "טרינבל\"א",
+"o": "trenble",
+"f": "tremble (peuplier tremble)",
+"n": "Rachi identifie la livnéh au tremble, couvert de fleurs blanches. Aujourd'hui on l'identifie plutôt au bouleau."
+},
+{
+"l": "לוז",
+"h": "קולדר\"א",
+"o": "coldre",
+"f": "coudrier (noisetier)",
+"n": "Peut-être lié au nom moderne noisette, mais celui-ci n'est attesté qu'après 1280."
+},
+{
+"l": "ערמון",
+"h": "קשטיניי\"ר",
+"o": "chastenier",
+"f": "châtaignier"
+}
+],
+"Genesis 31:10": [
+{
+"l": "ברדים",
+"h": "פיישי\"ד",
+"o": "peised",
+"f": "tacheté (de taches rondes comme des pois)",
+"n": "Vient de pois « petit pois ». Catane rejette la lecture poiz « poix »."
+}
+],
+"Genesis 31:34": [
+{
+"l": "כר",
+"h": "בשטי\"ל",
+"o": "bastel",
+"f": "bât, selle"
+}
+],
+"Genesis 31:37": [
+{
+"l": "ויוכיחו",
+"h": "אפרובי\"ר",
+"o": "aprover",
+"f": "prouver, établir clairement",
+"n": "Voir aprover, Gn 24:14."
+}
+],
+"Genesis 33:10": [
+{
+"l": "ותרצני",
+"h": "אפיימינ\"ט",
+"o": "apeiement",
+"f": "apaisement, réconciliation"
+}
+],
+"Genesis 33:11": [
+{
+"l": "ברכתי",
+"h": "שלודי\"ר",
+"o": "saluder",
+"f": "saluer (s'enquérir de la paix de quelqu'un)"
+},
+{
+"l": "ברכתי",
+"h": "מו\"ן שלו\"ד",
+"o": "mon salud",
+"f": "mon salut (ma salutation)",
+"n": "Rachi voit dans ce présent un simple signe de salutation : il traduit d'abord la notion, puis le mot du verset."
+}
+],
+"Genesis 33:13": [
+{
+"l": "עלות",
+"h": "אינפנטיי\"ש",
+"o": "enfanteis",
+"f": "qui ont des petits"
+}
+],
+"Genesis 37:2": [
+{
+"l": "דבתם",
+"h": "פרלידי\"ץ",
+"o": "parlediz",
+"f": "médisance, commérage",
+"n": "De parler, avec un suffixe collectif : « ensemble de propos », au pluriel avec un sens péjoratif."
+}
+],
+"Genesis 38:16": [
+{
+"l": "ויט",
+"h": "דישטולי\"ר",
+"o": "destolir",
+"f": "s'écarter, dévier de sa route",
+"n": "Dans un manuscrit : דישטורני\"ר destorner (c'est la forme qu'on trouve dans l'édition Silbermann)."
+}
+],
+"Genesis 40:1": [
+{
+"l": "אפה",
+"h": "פישטו\"ר",
+"o": "pestor",
+"f": "boulanger, pétrisseur (qui fait le pain)"
+}
+],
+"Genesis 40:10": [
+{
+"l": "שריגם",
+"h": "וידי\"ץ",
+"o": "wediz",
+"f": "sarment de vigne",
+"n": "Catane rappelle la forme wedile, « vrille », diminutif de wediz."
+},
+{
+"l": "סמדר",
+"h": "אישפני\"ר",
+"o": "espanir",
+"f": "s'épanouir, éclore",
+"n": "Rachi décrit la croissance de la fleur au fruit avec espanir, « s'ouvrir complètement »."
+}
+],
+"Genesis 40:16": [
+{
+"l": "פת כסנין",
+"h": "אובלידי\"ש",
+"o": "obledes",
+"f": "oublies, galettes fines",
+"n": "Pâtisseries de pâte fine. Rachi ne commente aucun mot du verset : il cite un fait de la vie courante en France."
+}
+],
+"Genesis 41:2": [
+{
+"l": "אחו",
+"h": "מריש\"ק",
+"o": "maresc",
+"f": "marais"
+}
+],
+"Genesis 41:3": [
+{
+"l": "דקות",
+"h": "טינבי\"ש",
+"o": "tenves",
+"f": "minces, fines"
+}
+],
+"Genesis 41:5": [
+{
+"l": "קנה",
+"h": "טודי\"ל",
+"o": "tudel",
+"f": "tuyau, tige"
+},
+{
+"l": "בריאות",
+"h": "שייני\"ש",
+"o": "seines",
+"f": "saines, en bonne santé"
+}
+],
+"Genesis 41:6": [
+{
+"l": "שדופת",
+"h": "השלידי\"ש",
+"o": "hasledes",
+"f": "brûlées, desséchées, hâlées"
+},
+{
+"l": "קדים",
+"h": "ביש\"א",
+"o": "bise",
+"f": "bise (vent fort, froid et sec)"
+}
+],
+"Genesis 41:7": [
+{
+"l": "בריאות",
+"h": "שייני\"ש",
+"o": "seines",
+"f": "saines, en bonne santé",
+"n": "Répétition de Gn 41:5."
+}
+],
+"Genesis 41:14": [
+{
+"l": "בור",
+"h": "פוש\"א",
+"o": "fose",
+"f": "fosse"
+}
+],
+"Genesis 41:19": [
+{
+"l": "רקות בשר",
+"h": "בלושי\"ש",
+"o": "bloses",
+"f": "dépouillées, dénuées",
+"n": "L'adjectif blos, d'origine germanique (bloss), n'a pas laissé de trace en français moderne."
+}
+],
+"Genesis 41:40": [
+{
+"l": "ישק",
+"h": "גרנישו\"ן",
+"o": "garnison",
+"f": "équipement, provisions, approvisionnement",
+"n": "Le sens moderne « garnison » est un développement dans une autre direction de « équipement, forteresse »."
+}
+],
+"Genesis 43:16": [
+{
+"l": "צהרים",
+"h": "דישני\"ר",
+"o": "disner",
+"f": "déjeuner (repas de midi)",
+"n": "Aujourd'hui, « dîner » désigne le repas du soir (depuis le XIXe siècle, avec des différences selon les régions)."
+}
+],
+"Genesis 44:2": [
+{
+"l": "גביע",
+"h": "מדירנ\"א",
+"o": "maderne",
+"f": "grande coupe en bois veiné (coupe précieuse)"
+}
+],
+"Genesis 45:2": [
+{
+"l": "בית",
+"h": "מיישניד\"א",
+"o": "meisnede",
+"f": "gens de la maison, maisonnée",
+"n": "Non pas la maison elle-même (maison), mais « le contenu humain » de la maison."
+}
+],
+"Genesis 47:7": [
+{
+"l": "ויברך",
+"h": "שלודי\"ר",
+"o": "saluder",
+"f": "saluer (s'enquérir de la paix de quelqu'un)",
+"n": "Contrairement à la bénédiction de Gn 47:10, qui est une vraie bénédiction."
+}
+],
+"Genesis 48:7": [
+{
+"l": "כברת ארץ",
+"h": "קרואיד\"א",
+"o": "charuede",
+"f": "charruée (ce qu'une charrue laboure en un jour)"
+}
+],
+"Genesis 49:6": [
+{
+"l": "עקרו",
+"h": "אישיריטי\"ר",
+"o": "esjareter",
+"f": "couper les jarrets"
+}
+],
+"Genesis 49:11": [
+{
+"l": "שרקה",
+"h": "קורייד\"א",
+"o": "corjede",
+"f": "treille (rangée de vignes grimpant sur une clôture et formant une sorte de tonnelle)"
+}
+],
+"Genesis 49:13": [
+{
+"l": "חוף",
+"h": "מרק\"א",
+"o": "marche",
+"f": "marche, frontière, limite"
+}
+],
+"Genesis 49:19": [
+{
+"l": "עקב",
+"h": "טרצי\"ש",
+"o": "traces",
+"f": "traces, empreintes"
+}
+],
+"Genesis 49:26": [
+{
+"l": "תאות",
+"h": "אשומיי\"ל",
+"o": "asomeil",
+"f": "limite, frontière",
+"n": "Du latin summa (« sommet »), de *assumaculum : mot attesté seulement dans des sources juives."
+}
+]
+}
+}
