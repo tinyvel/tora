@@ -95,7 +95,8 @@ header{position:relative}
 #ohFr textarea{width:100%;min-height:7em;margin:0 0 .6em;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}
 .blk,.blk *,#ohHe,#ohHe *,#ohFr .pa,#ohFr .pa *{-webkit-user-select:text;user-select:text}
 .lab,.lamp,.ohb,.tap{-webkit-user-select:none;user-select:none}
-#rbt{position:absolute;right:84px;top:10px;display:none;font:inherit;font-size:.82rem;font-weight:700;padding:5px 11px;border-radius:14px;border:1px solid var(--ac);background:var(--card);color:var(--ac);line-height:1.2;cursor:pointer}
+#rrow{display:none;justify-content:flex-end;margin:6px 0 0}
+#rbt{font:inherit;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:14px;border:1px solid var(--ac);background:var(--card);color:var(--ac);line-height:1.2;cursor:pointer}
 #rbt.off{color:var(--mu);border-color:var(--bd);background:transparent;opacity:.55}
 .nora .v .ra{display:none}
 #fl{position:absolute;right:4px;top:8px;display:flex}
@@ -125,10 +126,9 @@ header{position:relative}
 .lz{color:var(--ac);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .hb.rel{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .hb.rel:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
-.splw{position:relative;width:50%;margin:14px auto 34px}
+.splw{position:relative;width:50%;margin:14px auto 8px}
 .spl{display:block;width:100%;padding:0;border:0;background:none;margin:0}
-.spi{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;font:inherit;font-size:.78rem;font-weight:700;color:#fff;background:rgba(18,26,52,.92);border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:7px 13px;box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:pointer}
-.spi:active{transform:translateX(-50%) translateY(2px)}
+.spi{display:block;margin:16px auto 6px;font:inherit;font-size:.95rem;font-weight:700;color:var(--ac);background:var(--card);border:1px solid var(--ac);border-radius:16px;padding:9px 16px;cursor:pointer}
 .spl img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 8px 0 rgba(0,0,0,.28),0 14px 26px rgba(0,0,0,.45);transition:transform .1s,box-shadow .1s}
 .spl:active img{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.28),0 4px 8px rgba(0,0,0,.4)}
 .spi{margin:16px 0 8px;padding:6px 14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;font-size:.82rem;line-height:1.5;color:var(--tx);-webkit-user-select:text;user-select:text}
@@ -218,7 +218,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 #gdc li{margin:.25em 0}
 #gd .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
 </style></head><body>
-<header><button id="back" onclick="history.back()">‹ Retour</button><button id="rbt" onclick="toggleRD()" aria-label="Afficher ou masquer Rachi">Rachi</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><div id="lnk"><a id="bmb" onclick="openBM()">📌 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></div></header>
+<header><button id="back" onclick="history.back()">‹ Retour</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><div id="rrow"><button id="rbt" onclick="toggleRD()" aria-label="Afficher ou masquer Rachi">Rachi</button></div><div id="lnk"><a id="bmb" onclick="openBM()">📌 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></div></header>
 <div id="days"></div>
 <main id="m"><div id="msg">Chargement…</div></main>
 <footer id="bk"><a onclick="exportC()">⬇ Sauvegarder mes notes, corrections et marque-pages</a><a onclick="importC()">⬆ Restaurer</a><a onclick="openZoom()">🔍 Taille du texte</a></footer>
@@ -272,7 +272,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.18 bêta';
+const VERSION='0.18.1 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -313,7 +313,7 @@ function scr(t,sub,o){
   $('#bmb').style.display=o.bm?'inline-block':'none';
   $('#gdb').style.display=o.welcome?'none':'inline-block';
   $('#fl').style.display=o.welcome?'none':'flex';
-  $('#rbt').style.display=o.rachi?'block':'none';applyRD(!!o.rachi);
+  $('#rrow').style.display=o.rachi?'flex':'none';applyRD(!!o.rachi);
   $('#bk').style.display=o.welcome?'none':'';
   window.scrollTo(0,0);closePop();
 }
@@ -356,7 +356,7 @@ function tg(b){
 }
 function showSplash(){
   SCREEN='splash';scr('Houmach','Version '+VERSION,{welcome:true});
-  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button><button class="spi" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button></div><div class="spt">Touchez l’image pour entrer</div>';
+  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button></div><div class="spt">Touchez l’image pour entrer</div><button class="spi" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button>';
 }
 function showInfos(){
   SCREEN='infos';scr('Crédits, infos, réglages','',{back:true,welcome:true});
