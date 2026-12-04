@@ -74,7 +74,7 @@ background:linear-gradient(180deg,var(--card),var(--bg));box-shadow:0 2px 0 var(
 #oh .w.al{background:#4fb3ff66;border-radius:3px;outline:1px solid #4fb3ff}
 #oh .w.ap{background:rgba(150,150,150,.28);border-radius:3px}
 
-.bm::after{content:"📍";font-size:.85em;margin-left:3px;text-decoration:none;display:inline-block}
+.bm::after{content:"📌";font-size:.85em;margin-left:3px;text-decoration:none;display:inline-block}
 #bmb{color:var(--ac);text-decoration:underline;font-size:.85rem;cursor:pointer;padding:6px;display:inline-block}
 #bm{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #bm .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
@@ -95,6 +95,9 @@ header{position:relative}
 #ohFr textarea{width:100%;min-height:7em;margin:0 0 .6em;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}
 .blk,.blk *,#ohHe,#ohHe *,#ohFr .pa,#ohFr .pa *{-webkit-user-select:text;user-select:text}
 .lab,.lamp,.ohb,.tap{-webkit-user-select:none;user-select:none}
+#rbt{position:absolute;right:84px;top:10px;display:none;font:inherit;font-size:.82rem;font-weight:700;padding:5px 11px;border-radius:14px;border:1px solid var(--ac);background:var(--card);color:var(--ac);line-height:1.2;cursor:pointer}
+#rbt.off{color:var(--mu);border-color:var(--bd);background:transparent;opacity:.55}
+.nora .v .ra{display:none}
 #fl{position:absolute;right:4px;top:8px;display:flex}
 #fl span{font-size:1.25rem;padding:6px 5px;opacity:.35;cursor:pointer;line-height:1}
 #fl span.on{opacity:1}
@@ -107,8 +110,11 @@ header{position:relative}
 .pn a.ct{color:var(--ac);text-decoration:underline;cursor:pointer;padding:8px 0;display:inline-flex;align-items:center}
 .fsui{font-size:.88rem;line-height:1.6;margin:.3em 0 .6em}
 .fsb{border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:10px;padding:8px 12px;margin:6px 6px 2px 0;font-size:.9rem}
-#bkf{z-index:23}
-#fd{position:fixed;left:3vw;right:3vw;top:calc(env(safe-area-inset-top) + 12vh);background:var(--bg);z-index:24;display:none;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px var(--bd)}
+#bkf,#bkb{z-index:23}
+#bdp{font-weight:700;font-size:1.15rem;color:var(--ac)}
+#bdv{margin:2px 0 4px}
+.bdc{padding:14px 16px;line-height:1.7}
+#fd,#bd{position:fixed;left:3vw;right:3vw;top:calc(env(safe-area-inset-top) + 12vh);background:var(--bg);z-index:24;display:none;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px var(--bd)}
 #fd .fsui{padding:10px 14px}
 .nsel{width:1.15rem;height:1.15rem;flex:none}
 .wl .fn{font-size:.8rem;color:var(--mu);margin:16px 6px 4px;line-height:1.5}
@@ -209,7 +215,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 #gdc li{margin:.25em 0}
 #gd .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
 </style></head><body>
-<header><button id="back" onclick="history.back()">‹ Retour</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><div id="lnk"><a id="bmb" onclick="openBM()">🔖 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></div></header>
+<header><button id="back" onclick="history.back()">‹ Retour</button><button id="rbt" onclick="toggleRD()" aria-label="Afficher ou masquer Rachi">Rachi</button><div id="fl"><span data-l="fr" onclick="setLang('fr')">🇫🇷</span><span data-l="en" onclick="setLang('en')">🇬🇧</span></div><h1 id="t">Étude de la Torah</h1><div id="sub"></div><div id="lnk"><a id="bmb" onclick="openBM()">📌 Marque-pages (<span id="bmc">0</span>)</a> <a id="gdb" onclick="openGD()">❓ Guide rapide</a></div></header>
 <div id="days"></div>
 <main id="m"><div id="msg">Chargement…</div></main>
 <footer id="bk"><a onclick="exportC()">⬇ Sauvegarder mes notes, corrections et marque-pages</a><a onclick="importC()">⬆ Restaurer</a><a onclick="openZoom()">🔍 Taille du texte</a></footer>
@@ -244,8 +250,8 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <li>Dans la fenêtre d’un commentaire, « ✎ Corriger » permet de modifier le texte. Votre version est conservée. « ↺ Rétablir l’automatique » l’efface.</li></ul>
 <h3>✒️ Notes</h3><ul>
 <li>Touchez la lampe à côté du numéro de verset ou de « Rachi » pour écrire une note. Le stylo ✒️ s’allume quand une note existe.</li></ul>
-<h3>📍 Marque-pages</h3><ul>
-<li><b>Appui long sur le numéro du verset</b> ou sur le nom d’un commentateur : ajoute un marque-page (📍).</li>
+<h3>📌 Marque-pages</h3><ul>
+<li><b>Appui long sur le numéro du verset</b> ou sur le nom d’un commentateur : ajoute un marque-page (📌).</li>
 <li>La liste (en haut de page ou sur l’écran d’accueil) permet de rejoindre le verset ou de le supprimer avec ✕.</li></ul>
 <h3>💾 Vos données</h3><ul>
 <li>Notes, corrections et marque-pages restent sur votre appareil, sans synchronisation.</li>
@@ -259,10 +265,11 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <button id="zr" onclick="setZ(ZB,false);toast('Retour à '+Math.round(ZB*100)+' %')">🔠 100 %</button>
 <div id="zp"><b>Taille du texte</b><div class="zr"><span>50</span><input type="range" id="zs" min="50" max="150" step="5"><span>150 %</span></div><div class="zv" id="zvv"></div><div class="zb2"><button id="zdef">Revenir à 100 %</button><button id="zok">OK</button></div></div>
 <div class="bkd" id="bkn" onclick="history.back()"></div><div id="nw"><div class="twb"><span class="twi" style="opacity:1" role="button" onclick="openFD()" aria-label="Dossier des notes" title="Dossier des notes">📂</span><b id="nwt">📝 Mes notes personnelles</b><span class="twi" style="opacity:1" role="button" onclick="exportNotes()" aria-label="Exporter les notes" title="Exporter (toutes, ou celles qui sont cochées)">⬇</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="nwl"></div></div>
+<div class="bkd" id="bkb" onclick="history.back()"></div><div id="bd"><div class="twb"><b>📌 Dernier marque-page</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="bdc"><div id="bdp"></div><div id="bdv"></div><div class="bdb"><button class="fsb" onclick="bmdGo()">Aller</button><button class="fsb" onclick="bmdDel()">Supprimer</button></div></div></div>
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.16 bêta';
+const VERSION='0.17 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -303,12 +310,14 @@ function scr(t,sub,o){
   $('#bmb').style.display=o.bm?'inline-block':'none';
   $('#gdb').style.display=o.welcome?'none':'inline-block';
   $('#fl').style.display=o.welcome?'none':'flex';
+  $('#rbt').style.display=o.rachi?'block':'none';applyRD(!!o.rachi);
   $('#bk').style.display=o.welcome?'none':'';
   window.scrollTo(0,0);closePop();
 }
 function go(fn,...a){history.pushState({},'');return fn(...a)}
 window.addEventListener('popstate',()=>{
   if($('#pop').style.display=='block'){closePop();history.pushState({},'');return}
+  if($('#bd').style.display=='flex'){closeBD();return}
   if($('#fd').style.display=='flex'){closeFD();return}
   if($('#tw').style.display=='flex'){closeTW();return}
   if($('#nw').style.display=='flex'){closeNW();return}
@@ -349,7 +358,7 @@ function showSplash(){
    +'<p><b>a – Hébreu</b> (Houmach, Targoum, commentateurs…) : <b>Sefaria</b> (sefaria.org). Chaque texte garde la licence indiquée sur Sefaria.</p>'
    +'<p><b>b – Anglais</b> : celui de Sefaria ; traduit automatiquement de l’hébreu s’il est absent.</p>'
    +'<p><b>c – Français</b> : traduit de l’anglais issu de Sefaria, ou traduit automatiquement de l’hébreu.</p>'
-   +'<p>Mots de vieux français de Rachi (la’azim) : Moshe Catane, <i>Otzar La’azei Rashi</i> (via Sefaria).</p>'
+   +'<p><b>d – La’azim</b> (mots du vieux français dans Rachi) : Moshe Catane, <i>Otzar La’azei Rashi</i> (via Sefaria).</p>'
    +'<h3>2) Calendrier des parachiot</h3><p>Sefaria.</p>'
    +'<h3>3) Vocalisation</h3><p>Service <b>Nakdan</b> de Dicta (dicta.org.il), obtenue à la volée pour les textes non vocalisés.</p>';
   const AUT='<ul><li><b>Yvel</b> : conception, idées, tests et choix des fonctions</li><li><b>Claude</b> (Anthropic) : programmation et rédaction</li></ul><h3>Contact</h3><p>Suggestions, remarques, bugs :<br><a class="ct" onclick="mailAuthor()"><img class="bi" alt="" src="'+IC_SEND+'">Écrire au concepteur</a></p>';
@@ -366,7 +375,7 @@ function showWelcome(){
    +'<li><span class="pg">📖</span> Paracha de la semaine : le bloc du jour</li>'
    +'<li><span class="pg">🔁</span> Chnayim mikra ve’ehad targoum : chaque verset deux fois, avec le Targoum</li>'
    +'<li><span class="pg">📚</span> Houmach : les cinq livres et leurs parachiot</li>'
-   +'<li><span class="pg">🔖</span> Marque-pages : retrouver ses repères</li>'
+   +'<li><span class="pg">📌</span> Marque-pages : retrouver ses repères</li>'
    +'<li><span class="pg">📝</span> Mes notes personnelles : toutes mes notes, dans l’ordre du Houmach, à lire et à modifier</li></ul>'
    +'<h3>Dans une paracha</h3><ul class="pl">'
    +'<li><span class="pg">⬅️ ➡️</span> bloc précédent ou suivant ; Dim. à Chab. : les sept blocs de la semaine</li>'
@@ -405,13 +414,13 @@ function showHome(){
    +'<button class="hb rel" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
    +'<button class="hb rel" onclick="go(openDbl)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
    +'<button class="hb rel" onclick="go(showBooks)">📚 Houmach<small>Les cinq livres et leurs parachiot</small></button>'
-   +'<button class="hb rel" onclick="openBM()">🔖 Marque-pages<small id="bmh"></small></button>'
+   +'<button class="hb rel" onclick="openBM()">📌 Marque-pages<small id="bmh"></small></button>'
    +'<button class="hb rel" onclick="openNW()">📝 Mes notes personnelles<small id="nth"></small></button>';
   wkSub();updBm();updCF();updNotes();
 }
 function wkSub(){
   const w=$('#wkw');if(w)w.textContent=(WEEK?'Paracha de la semaine : '+parFr(WEEK.item.displayValue.en)+' · ':'')+weekDates();
-  const e2=$('#wk2'),bd=WEEK&&store().bmd&&refHas(WEEK.item.ref,store().bmd.id)?store().bmd:null;if(e2)e2.textContent=bd?'📍 Reprise : '+lbl(bd.id)+' · '+parFr(bd.par):WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
+  const e2=$('#wk2'),bd=WEEK&&store().bmd&&refHas(WEEK.item.ref,store().bmd.id)?store().bmd:null;if(e2)e2.textContent=bd?'📌 Reprise : '+lbl(bd.id)+' · '+parFr(bd.par):WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
   const e=$('#wk');if(!e)return;
   e.textContent=WEEK?parFr(WEEK.item.displayValue.en)+' · '+(WEEK.item.displayValue.he||''):(WEEK===false?'Indisponible – vérifiez la connexion':'Chargement…');
 }
@@ -464,7 +473,8 @@ async function openWeek(d){
   $('#m').innerHTML='<div id="msg">Chargement…</div>';
   const w=await loadWeek();
   if(!w){fail(new Error(WEEKERR||'Hors connexion'));return}
-  return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
+  await startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
+  if(DBL)offerBMD();
 }
 function refHas(r,id){
   const q=r.match(/^(.+?) (\d+):(\d+)-(?:(\d+):)?(\d+)$/),m=id.match(/^(.+) (\d+):(\d+)$/);
@@ -477,12 +487,8 @@ async function openDbl(){
   $('#m').innerHTML='<div id="msg">Chargement…</div>';
   const w=await loadWeek();
   if(!w){fail(new Error(WEEKERR||'Hors connexion'));return}
-  const b=store().bmd;
-  if(b&&refHas(w.item.ref,b.id)){
-    const i=w.aliyot.findIndex(r=>refHas(r,b.id));
-    if(i>=0)return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,i);
-  }
-  return startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
+  await startParasha(w.item.displayValue.en,w.item.displayValue.he,w.item.ref,w.aliyot,TODAY);
+  offerBMD();
 }
 function openList(book,i){
   NAVX=false;DBL=false;
@@ -492,12 +498,12 @@ function openList(book,i){
 }
 function startParasha(en,he,ref,aliyot,day){
   SCREEN='parasha';PAR={displayValue:{en,he:he||''},ref};ALIYOT=aliyot.slice(0,7);cur=day;
-  scr(parFr(en)+(he?' · '+he:''),'',{back:true,days:true,bm:!DBL});
+  scr(parFr(en)+(he?' · '+he:''),'',{back:true,days:true,bm:!DBL,rachi:DBL});
   drawTabs();return load(day);
 }
 function fail(e){$('#m').innerHTML='<div id="msg">Erreur : '+esc(e.message)+'<br>Vérifiez la connexion internet.<br><br><button onclick="location.reload()">Réessayer</button></div>'}
 function drawTabs(){
-  $('#days').innerHTML='<button class="nv" id="nvp" onclick="stepBlk(-1)" aria-label="Bloc précédent">⬅️</button>'+JOURS.map((d,i)=>`<button class="${i==cur?'on ':''}${ISWEEK&&!NAVX&&!(DBL&&store().bmd&&refHas(PAR.ref,store().bmd.id))&&i==TODAY?'today':''}" onclick="load(${i})">${d.slice(0,3)}.<br>${i+1}</button>`).join('')+'<button class="nv" id="nvn" onclick="stepBlk(1)" aria-label="Bloc suivant">➡️</button>'+'<button class="nv zb" onclick="openZoom()" aria-label="Taille du texte">🔍</button>';
+  $('#days').innerHTML='<button class="nv" id="nvp" onclick="stepBlk(-1)" aria-label="Bloc précédent">⬅️</button>'+JOURS.map((d,i)=>`<button class="${i==cur?'on ':''}${ISWEEK&&!NAVX&&i==TODAY?'today':''}" onclick="load(${i})">${d.slice(0,3)}.<br>${i+1}</button>`).join('')+'<button class="nv" id="nvn" onclick="stepBlk(1)" aria-label="Bloc suivant">➡️</button>'+'<button class="nv zb" onclick="openZoom()" aria-label="Taille du texte">🔍</button>';
 }
 const CX=()=>ISWEEK&&!DBL;
 function stepBlk(d){
@@ -515,7 +521,7 @@ async function load(i){
     const book=mm[1],c1=+mm[2],v1=+mm[3],c2=mm[4]?+mm[4]:c1,v2=+mm[5];
     const bmd=DBL?store().bmd:null,q2=bmd&&bmd.id.match(/^(.+) (\d+):(\d+)$/);
     const st=q2&&q2[1]==book&&refHas(ref,bmd.id)?[+q2[2],+q2[3]]:null;
-    if(st)$('#sub').textContent+=' · 📍 '+st[0]+':'+st[1];
+    if(st)$('#sub').textContent+=' · 📌 '+st[0]+':'+st[1];
     const get=async n=>{try{const d=await j(API+'texts/'+encodeURIComponent(n)+'?context=0&commentary=0&pad=0');return [].concat(d.he||[])}catch(e){return []}};
     const getR=async n=>{try{const d=await j(API+'texts/'+encodeURIComponent(n)+'?context=0&commentary=0&pad=0');
       return {he:[].concat(d.he||[]),en:[].concat(d.text||[]),v:d.versionTitle||'Sefaria'}}catch(e){return {he:[],en:[],v:''}}};
@@ -557,8 +563,9 @@ async function load(i){
       nb.innerHTML='<button class="hb" onclick="goPar(-1,0)">‹ Paracha précédente</button><button class="hb" onclick="goPar(1,0)">Paracha suivante ›</button>';
       out.append(nb)}
     $('#m').innerHTML='';$('#m').append(out);window.scrollTo(0,0);updLamps();updBm();
-    if(st){const el=[...document.querySelectorAll('.v')].find(x=>x.dataset.id==bmd.id);if(el)el.scrollIntoView({block:'start'})}
-  }catch(e){fail(e)}
+    if(st&&BMJUMP){const el=[...document.querySelectorAll('.v')].find(x=>x.dataset.id==bmd.id);if(el)el.scrollIntoView({block:'start'})}
+    BMJUMP=false;
+  }catch(e){BMJUMP=false;fail(e)}
 }
 async function goPar(dir,day){
   try{
@@ -1277,6 +1284,37 @@ async function vocPane(pane,btn,note){
 }
 $('#twv').onclick=()=>vocPane($('#twHe'),$('#twv'),$('#twn'));
 $('#ohv').onclick=()=>vocPane($('#ohHe'),$('#ohv'),$('#ohn'));
+
+/* ---------- Chnayim mikra : bouton Rachi et reprise au marque-page ---------- */
+let BMJUMP=false;
+function applyRD(on){const off=!!store().dbr;$('#rbt').classList.toggle('off',off);document.body.classList.toggle('nora',!!on&&off)}
+function toggleRD(){const s=store();s.dbr=!s.dbr;put(s);applyRD(true);toast(s.dbr?'Rachi masqué':'Rachi affiché')}
+async function offerBMD(){
+  try{
+    const b=store().bmd;if(!b)return;
+    const m=b.id.match(/^(.+) (\d+):(\d+)$/);if(!m)return;
+    const book=m[1],inR=r=>refHas(r,b.id);let n=null,i=-1;
+    try{const L=await bookNodes(book);n=L.find(x=>x.en==b.par&&inR(x.ref))||L.find(x=>inR(x.ref));if(n&&n.aliyot.length>=7)i=n.aliyot.findIndex(inR)}catch(e){}
+    const he=(n&&n.he)||(PAR&&PAR.displayValue.en==b.par?PAR.displayValue.he:'')||'';
+    $('#bdp').textContent=parFr(b.par)+(he?' - '+he:'');
+    $('#bdv').textContent=(i>=0?JOURS[i].slice(0,3)+'. '+(i+1)+' - ':'')+'verset '+m[2]+':'+m[3];
+    if($('#bd').style.display!='flex')history.pushState({},'');
+    $('#bd').style.display='flex';$('#bkb').style.display='block';
+  }catch(e){}
+}
+function closeBD(){$('#bd').style.display='none';$('#bkb').style.display='none'}
+async function bmdGo(){
+  const b=store().bmd;history.back();if(!b)return;
+  const m=b.id.match(/^(.+) (\d+):(\d+)$/);if(!m)return;
+  const book=m[1],inR=r=>refHas(r,b.id);
+  try{
+    if(PAR&&ALIYOT.length&&ALIYOT[0].startsWith(book)&&ALIYOT.some(inR)){BMJUMP=true;await load(ALIYOT.findIndex(inR));return}
+    const n=(await bookNodes(book)).find(x=>inR(x.ref));
+    if(n&&n.aliyot.length>=7){ISWEEK=false;CURBOOK=book;NAVX=false;DBL=true;BMJUMP=true;await startParasha(n.en,n.he,n.ref,n.aliyot,Math.max(0,n.aliyot.findIndex(inR)));return}
+    toast('Verset introuvable');
+  }catch(e){BMJUMP=false;toast('Impossible : '+e.message)}
+}
+function bmdDel(){const s=store(),id=s.bmd&&s.bmd.id;delete s.bmd;if(put(s)){updBm();wkSub();toast('Marque-page supprimé'+(id?' : '+lbl(id):''))}history.back()}
 
 /* ---------- Dossier de sauvegarde des notes, export, paramètres ---------- */
 const FSA=typeof window.showDirectoryPicker=='function';
