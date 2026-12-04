@@ -125,7 +125,10 @@ header{position:relative}
 .lz{color:var(--ac);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .hb.rel{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .hb.rel:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
-.spl{display:block;width:50%;padding:0;border:0;background:none;margin:14px auto 8px}
+.splw{position:relative;width:50%;margin:14px auto 34px}
+.spl{display:block;width:100%;padding:0;border:0;background:none;margin:0}
+.spi{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;font:inherit;font-size:.78rem;font-weight:700;color:#fff;background:rgba(18,26,52,.92);border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:7px 13px;box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:pointer}
+.spi:active{transform:translateX(-50%) translateY(2px)}
 .spl img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 8px 0 rgba(0,0,0,.28),0 14px 26px rgba(0,0,0,.45);transition:transform .1s,box-shadow .1s}
 .spl:active img{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.28),0 4px 8px rgba(0,0,0,.4)}
 .spi{margin:16px 0 8px;padding:6px 14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;font-size:.82rem;line-height:1.5;color:var(--tx);-webkit-user-select:text;user-select:text}
@@ -269,7 +272,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.17 bêta';
+const VERSION='0.18 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -332,8 +335,7 @@ function goBack(){
   if(SCREEN=='parasha'){if(ISWEEK)showHome();else showParashot(CURBOOK)}
   else if(SCREEN=='plist')showBooks();
   else if(SCREEN=='books')showHome();
-  else if(SCREEN=='home')showWelcome();
-  else if(SCREEN=='welcome')showSplash();
+  else if(SCREEN=='home'||SCREEN=='infos')showSplash();
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const refFr=r=>r.replace(/^[A-Za-z ]+(?= \d)/,b=>BOOKFR[b]||b);
@@ -354,6 +356,10 @@ function tg(b){
 }
 function showSplash(){
   SCREEN='splash';scr('Houmach','Version '+VERSION,{welcome:true});
+  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button><button class="spi" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button></div><div class="spt">Touchez l’image pour entrer</div>';
+}
+function showInfos(){
+  SCREEN='infos';scr('Crédits, infos, réglages','',{back:true,welcome:true});
   const SRC='<h3>1) Les textes</h3>'
    +'<p><b>a – Hébreu</b> (Houmach, Targoum, commentateurs…) : <b>Sefaria</b> (sefaria.org). Chaque texte garde la licence indiquée sur Sefaria.</p>'
    +'<p><b>b – Anglais</b> : celui de Sefaria ; traduit automatiquement de l’hébreu s’il est absent.</p>'
@@ -363,14 +369,8 @@ function showSplash(){
    +'<h3>3) Vocalisation</h3><p>Service <b>Nakdan</b> de Dicta (dicta.org.il), obtenue à la volée pour les textes non vocalisés.</p>';
   const AUT='<ul><li><b>Yvel</b> : conception, idées, tests et choix des fonctions</li><li><b>Claude</b> (Anthropic) : programmation et rédaction</li></ul><h3>Contact</h3><p>Suggestions, remarques, bugs :<br><a class="ct" onclick="mailAuthor()"><img class="bi" alt="" src="'+IC_SEND+'">Écrire au concepteur</a></p>';
   const AVT='<p><b>Précautions d’usage</b> : la génération automatique de contenu n’est pas exempte d’approximations. Elle est fournie à titre indicatif.</p><p>Les traductions proposées sont modifiables : elles sont conservées sur l’appareil de l’utilisateur.</p><p>Le retour à la version originale est toujours disponible.</p>';
-  $('#m').innerHTML='<button class="spl" onclick="go(showWelcome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button><div class="spt">Touchez l’image pour entrer</div>'
-   +acc('Sources',SRC)
-   +acc('Auteurs et Contact',AUT)
-   +acc('Avertissement',AVT,IC_WARN);
-}
-function showWelcome(){
-  SCREEN='welcome';scr('Houmach','',{welcome:true});
-  const FCT='<h3>Écran d’accueil</h3><ul class="pl">'
+  const FCT='<h3>Page d’accueil (l’image)</h3><ul class="pl"><li><span class="pg">ℹ️</span> Crédits, infos, réglages : sources, auteurs, avertissement, fonctions et paramètres</li><li><span class="pg">🖼</span> un appui sur l’image : entrer dans l’étude</li></ul>'
+   +'<h3>Écran d’accueil</h3><ul class="pl">'
    +'<li><span class="pg">⚙</span> Mes commentateurs favoris : choisir ceux qui sont affichés</li>'
    +'<li><span class="pg">📖</span> Paracha de la semaine : le bloc du jour</li>'
    +'<li><span class="pg">🔁</span> Chnayim mikra ve’ehad targoum : chaque verset deux fois, avec le Targoum</li>'
@@ -396,15 +396,17 @@ function showWelcome(){
    +'<li><span class="pg">🔠</span> apparaît quand le zoom a été modifié : retour au zoom choisi</li></ul>'
    +'<h3>Dans Mes notes personnelles</h3><ul class="pl"><li><span class="pg">📂</span> dossier du téléphone où sont enregistrées les notes</li><li><span class="pg">⬇</span> exporter les notes cochées (toutes si aucune n’est cochée)</li></ul>'
    +'<h3>Autres fonctions</h3><ul><li>Un mot de vieux français (la’az) souligné en vague dans Rachi : un appui donne sa forme en lettres latines et sa traduction</li><li>Toute citation d’un verset dans un commentaire est cliquable pour l’afficher</li><li>Un appui sur un mot affiche une traduction automatique</li><li>Zoom de l’affichage par pincement de deux doigts (et retour au zoom prédéfini)</li></ul>';
-  $('#m').innerHTML='<div class="wl"><div class="wdt" id="wkw"></div>'
-   +'<button class="hb rel cont" onclick="go(showHome)">Continuer</button>'
+  $('#m').innerHTML='<div class="wl">'
+   +acc('Sources',SRC)
+   +acc('Auteurs et Contact',AUT)
+   +acc('Avertissement',AVT,IC_WARN)
    +acc('Objectifs','<ul><li>Faciliter l’étude du Houmach et de ses principaux commentaires</li><li>Accès à certains commentaires sur Rachi</li><li>Enregistrer questions et réflexions personnelles qu’inspire l’étude de ces textes</li></ul>')
    +acc('Les atouts','<ul><li>Une référence à un verset dans un commentaire est cliquable</li><li>Un « la’az » dans Rachi est cliquable : il est restitué en caractères latins et traduit (pour l’instant dans la Genèse)</li><li>Saisir toute question ou réflexion sur un verset ou un commentaire, au fil de l’étude</li><li>Exporter tout ou partie de ses notes</li></ul>')
    +acc('Fonctions et pictogrammes* associés',FCT)
    +acc('Paramètres','<h3>📂 Stockage des données personnelles</h3><p>Un appui pour choisir le dossier dans lequel seront enregistrées les notes.</p><div class="fsui"></div><h3>🔍 Taille du texte par défaut</h3><div class="zset"><span>50</span><input type="range" id="zs2" min="50" max="150" step="5" oninput="zset(this.value,false)" onchange="zset(this.value,true)"><span>150 %</span></div><div class="zvv2" id="zv2"></div>',IC_SET)
    +'<div class="fn">* certains pictogrammes sont extraits du site <a href="https://www.flaticon.com/" target="_blank" rel="noopener">https://www.flaticon.com/</a></div>'
    +'</div>';
-  initSet();wkSub();
+  initSet();
 }
 function openGD(){if($('#gd').style.display!='flex')history.pushState({},'');document.querySelectorAll('.gv').forEach(e=>e.textContent=VERSION);$('#gd').style.display='flex';$('#gdc').scrollTop=0}
 function closeGD(){$('#gd').style.display='none'}
