@@ -293,7 +293,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.24 bêta';
+const VERSION='0.25 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -424,13 +424,14 @@ function showInfos(){
    +acc('Sources',SRC)
    +acc('Auteurs et Contact',AUT)
    +acc('Avertissement',AVT,IC_WARN)
-   +acc('Les atouts','<ul><li>Une référence à un verset dans un commentaire est cliquable</li><li>Un « la’az » dans Rachi est cliquable : il est restitué en caractères latins et traduit (pour l’instant dans la Genèse)</li><li>Saisir toute question ou réflexion sur un verset ou un commentaire, au fil de l’étude</li><li>Exporter tout ou partie de ses notes</li></ul>')
+   +acc('Les atouts',mdLite(ATO_DEF),'','pn-ato')
    +acc('Fonctions et pictogrammes* associés',FCT)
    +acc('Paramètres','<h3>📂 Stockage des données personnelles</h3><p>Un appui pour choisir le dossier dans lequel seront enregistrées les notes.</p><div class="fsui"></div><h3>🔍 Taille du texte par défaut</h3><div class="zset"><span>50</span><input type="range" id="zs2" min="50" max="150" step="5" oninput="zset(this.value,false)" onchange="zset(this.value,true)"><span>150 %</span></div><div class="zvv2" id="zv2"></div><h3>🌍 Calendrier de la paracha</h3><p>Certaines semaines de fêtes, la paracha lue en Israël diffère de celle de la diaspora.</p><label><input type="radio" name="isr" id="isr0" onchange="setIsr(false)"> Diaspora</label><br><label><input type="radio" name="isr" id="isr1" onchange="setIsr(true)"> Israël</label><h3>📊 Statistiques anonymes</h3><p>L’appli compte seulement ses ouvertures et les écrans principaux (service GoatCounter, sans cookie, sans le contenu de vos notes).</p><label><input type="checkbox" id="nostat" onchange="setStat(this.checked)"> Ne pas compter mes visites</label>',IC_SET)
    +'<div class="fn">* certains pictogrammes sont extraits du site <a href="https://www.flaticon.com/" target="_blank" rel="noopener">https://www.flaticon.com/</a></div>'
    +'</div>';
   initSet();
   loadTxt('objectifs.txt',OBJ_DEF).then(t=>{const el=$('#pn-obj');if(el&&SCREEN=='infos')el.innerHTML=mdLite(t)});
+  loadTxt('atouts.txt',ATO_DEF).then(t=>{const el=$('#pn-ato');if(el&&SCREEN=='infos')el.innerHTML=mdLite(t)});
 }
 function openGD(){if($('#gd').style.display!='flex')history.pushState({},'');document.querySelectorAll('.gv').forEach(e=>e.textContent=VERSION);$('#gd').style.display='flex';$('#gdc').scrollTop=0}
 function closeGD(){$('#gd').style.display='none'}
@@ -1391,8 +1392,9 @@ async function bmdGo(){
 }
 function bmdDel(){const s=store(),id=s.bmd&&s.bmd.id;delete s.bmd;if(put(s)){updBm();wkSub();toast('Marque-page supprimé'+(id?' : '+lbl(id):''))}history.back()}
 
-/* ---------- Textes modifiables depuis GitHub (objectifs.txt) ---------- */
+/* ---------- Textes modifiables depuis GitHub (objectifs.txt, atouts.txt) ---------- */
 const OBJ_DEF="- Faciliter l’étude du Houmach et de ses principaux commentaires\n- Accès à certains commentaires sur Rachi\n- Enregistrer questions et réflexions personnelles qu’inspire l’étude de ces textes";
+const ATO_DEF="- Une référence à un verset dans un commentaire est cliquable\n- Un « la’az » dans Rachi est cliquable : il est restitué en caractères latins et traduit (dans les cinq livres de la Torah)\n- Saisir toute question ou réflexion sur un verset ou un commentaire, au fil de l’étude\n- Exporter tout ou partie de ses notes";
 function mdLite(t){
   const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');

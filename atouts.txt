@@ -1,0 +1,4 @@
+- Une référence à un verset dans un commentaire est cliquable
+- Un « la’az » dans Rachi est cliquable : il est restitué en caractères latins et traduit (dans les cinq livres de la Torah)
+- Saisir toute question ou réflexion sur un verset ou un commentaire, au fil de l’étude
+- Exporter tout ou partie de ses notes
