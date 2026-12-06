@@ -274,7 +274,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.20 bêta';
+const VERSION='0.22 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -297,7 +297,7 @@ let DBL=false;
 const $=s=>document.querySelector(s), API='https://www.sefaria.org/api/';
 const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'];
 const NOMS=['Rishon','Chéni','Chlichi','Révi’i','Hamichi','Chichi','Chévi’i'];
-const TODAY=new Date().getDay();
+let TODAY=new Date().getDay();
 let NAVX=false,ALIYOT=[],PAR=null,cur=TODAY,ISWEEK=false,SCREEN='home',CURBOOK=null,WEEK=null,WEEKP=null,WEEKERR='';
 const IDX={};
 let LANG='fr';try{LANG=localStorage.getItem('tora-lang')==='en'?'en':'fr'}catch(e){}
@@ -406,7 +406,7 @@ function showInfos(){
    +acc('Avertissement',AVT,IC_WARN)
    +acc('Les atouts','<ul><li>Une référence à un verset dans un commentaire est cliquable</li><li>Un « la’az » dans Rachi est cliquable : il est restitué en caractères latins et traduit (pour l’instant dans la Genèse)</li><li>Saisir toute question ou réflexion sur un verset ou un commentaire, au fil de l’étude</li><li>Exporter tout ou partie de ses notes</li></ul>')
    +acc('Fonctions et pictogrammes* associés',FCT)
-   +acc('Paramètres','<h3>📂 Stockage des données personnelles</h3><p>Un appui pour choisir le dossier dans lequel seront enregistrées les notes.</p><div class="fsui"></div><h3>🔍 Taille du texte par défaut</h3><div class="zset"><span>50</span><input type="range" id="zs2" min="50" max="150" step="5" oninput="zset(this.value,false)" onchange="zset(this.value,true)"><span>150 %</span></div><div class="zvv2" id="zv2"></div><h3>📊 Statistiques anonymes</h3><p>L’appli compte seulement ses ouvertures et les écrans principaux (service GoatCounter, sans cookie, sans le contenu de vos notes).</p><label><input type="checkbox" id="nostat" onchange="setStat(this.checked)"> Ne pas compter mes visites</label>',IC_SET)
+   +acc('Paramètres','<h3>📂 Stockage des données personnelles</h3><p>Un appui pour choisir le dossier dans lequel seront enregistrées les notes.</p><div class="fsui"></div><h3>🔍 Taille du texte par défaut</h3><div class="zset"><span>50</span><input type="range" id="zs2" min="50" max="150" step="5" oninput="zset(this.value,false)" onchange="zset(this.value,true)"><span>150 %</span></div><div class="zvv2" id="zv2"></div><h3>🌍 Calendrier de la paracha</h3><p>Certaines semaines de fêtes, la paracha lue en Israël diffère de celle de la diaspora.</p><label><input type="radio" name="isr" id="isr0" onchange="setIsr(false)"> Diaspora</label><br><label><input type="radio" name="isr" id="isr1" onchange="setIsr(true)"> Israël</label><h3>📊 Statistiques anonymes</h3><p>L’appli compte seulement ses ouvertures et les écrans principaux (service GoatCounter, sans cookie, sans le contenu de vos notes).</p><label><input type="checkbox" id="nostat" onchange="setStat(this.checked)"> Ne pas compter mes visites</label>',IC_SET)
    +'<div class="fn">* certains pictogrammes sont extraits du site <a href="https://www.flaticon.com/" target="_blank" rel="noopener">https://www.flaticon.com/</a></div>'
    +'</div>';
   initSet();
@@ -461,10 +461,26 @@ async function bookNodes(book){
   if(!nodes.length)throw new Error('Liste des parachiot introuvable');
   return IDX[book]=nodes;
 }
+const wkStart=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay())};
+const wkKey=()=>{const s=wkStart();return s.getFullYear()+'-'+(s.getMonth()+1)+'-'+s.getDate()};
+let WEEKK='';
+let ISR=(()=>{try{const v=localStorage.getItem('tora-israel');if(v==='1')return true;if(v==='0')return false}catch(e){}try{return /^Asia\/(Jerusalem|Tel_Aviv)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return false}})();
+function setIsr(v){ISR=!!v;try{localStorage.setItem('tora-israel',ISR?'1':'0')}catch(e){}WEEK=null;WEEKP=null;WEEKK='';wkSub();loadWeek().then(()=>{if(SCREEN=='home')showHome();toast(ISR?'Calendrier d’Israël':'Calendrier de la diaspora')})}
+function refreshWeek(){
+  TODAY=new Date().getDay();
+  if(WEEKK&&WEEKK!==wkKey()){WEEK=null;WEEKP=null;WEEKK='';loadWeek().then(()=>{if(SCREEN=='home')showHome();else if(SCREEN=='splash')wkSub()})}
+}
+function nextMidnight(){const d=new Date();setTimeout(()=>{refreshWeek();nextMidnight()},new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,0,0,3)-d+500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWeek()});
+addEventListener('pageshow',refreshWeek);addEventListener('focus',refreshWeek);
 function loadWeek(){
+  if(WEEKK&&WEEKK!==wkKey()){WEEK=null;WEEKP=null;WEEKK=''}
+  TODAY=new Date().getDay();
   return WEEKP=WEEKP||(async()=>{
     try{
-      const c=await j(API+'calendars?diaspora=1');
+      const s0=wkStart(),k0=wkKey();
+      const c=await (async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()})(API+'calendars?diaspora='+(ISR?0:1)+'&year='+s0.getFullYear()+'&month='+(s0.getMonth()+1)+'&day='+s0.getDate());
+      WEEKK=k0;
       const it=c.calendar_items.find(x=>x.title.en==='Parashat Hashavua');
       let al=(it.extraDetails&&it.extraDetails.aliyot)||[];
       if(al.length<7){const b=it.ref.split(/ \d/)[0];const n=(await bookNodes(b)).find(n=>n.ref===it.ref);al=n?n.aliyot:[]}
@@ -1418,7 +1434,7 @@ function exportNotes(){
   toast((sel.length||all.length)+' note'+((sel.length||all.length)>1?'s exportées':' exportée'));
 }
 function zset(v,save){v=+v;setZ(v/100,save);const e=$('#zv2');if(e)e.textContent=v+' %';if(save)toast('Taille du texte enregistrée : '+v+' %')}
-function initSet(){const z=$('#zs2');if(z){z.value=Math.round(ZB*100);$('#zv2').textContent=Math.round(ZB*100)+' %'}const n=$('#nostat');if(n)n.checked=!!store().nostat;renderFS()}
+function initSet(){const z=$('#zs2');if(z){z.value=Math.round(ZB*100);$('#zv2').textContent=Math.round(ZB*100)+' %'}const n=$('#nostat');if(n)n.checked=!!store().nostat;const ri=$(ISR?'#isr1':'#isr0');if(ri)ri.checked=true;renderFS()}
 if(FSA){(async()=>{try{DIR=await idbGet('dir')||null}catch(e){}renderFS()})()}
 
 /* ---------- Mes notes personnelles ---------- */
@@ -1548,6 +1564,6 @@ document.addEventListener('selectionchange',()=>{
   s.removeAllRanges();s.addRange(n);
 });
 
-updFl();loadWeek();showSplash();history.replaceState({},'');
+updFl();loadWeek();nextMidnight();showSplash();history.replaceState({},'');
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
