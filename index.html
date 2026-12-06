@@ -25,7 +25,10 @@ h1{margin:0;font-size:1.25rem;color:var(--ac)}
 #days button.today:not(.on){border-color:var(--ac)}
 main{max-width:760px;margin:0 auto;padding:0 10px}
 .v{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
-.vn{font-size:.75rem;color:var(--mu);margin-bottom:6px}
+.vn{font-size:.75rem;color:var(--mu);margin-bottom:6px;display:flex;align-items:center;flex-wrap:wrap}
+.ic{margin-left:auto;display:inline-flex;align-items:center;flex:0 0 auto}
+.bmk{cursor:pointer;font-size:1.15rem;padding:5px 6px;display:inline-block;filter:grayscale(1);opacity:.35;line-height:1}
+.bmk.on{filter:none;opacity:1}
 @font-face{font-family:"CardoHe";src:url(cardo-hebrew.woff2) format("woff2");font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 .blk{direction:rtl;text-align:right;font-family:"CardoHe","Noto Serif Hebrew","Frank Ruhl Libre","SBL Hebrew","Ezra SIL","Times New Roman",serif}
 .he{font-size:1.45rem;line-height:1.55}
@@ -74,10 +77,24 @@ background:linear-gradient(180deg,var(--card),var(--bg));box-shadow:0 2px 0 var(
 #oh .w.al{background:#4fb3ff66;border-radius:3px;outline:1px solid #4fb3ff}
 #oh .w.ap{background:rgba(150,150,150,.28);border-radius:3px}
 
-.bm::after{content:"📌";font-size:.85em;margin-left:3px;text-decoration:none;display:inline-block}
+.ohb.bm::after{content:"📌";font-size:.85em;margin-left:3px;text-decoration:none;display:inline-block}
 #bmb{color:var(--ac);text-decoration:underline;font-size:.85rem;cursor:pointer;padding:6px;display:inline-block}
 #bm{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #bm .x{border:0;background:none;font-size:1.8rem;color:var(--mu);padding:0 4px}
+.bsec h3{margin:16px 0 0;font-size:1.3rem;color:var(--ac)}
+.bsub{color:var(--mu);font-size:.95rem;margin:2px 0 8px}
+.brow{display:flex;gap:10px;align-items:stretch;margin:8px 0}
+.bci{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;font-size:1.1rem;color:var(--tx);cursor:pointer;line-height:1.35}
+.bci b{font-weight:700}
+.bmu{color:var(--mu);font-size:.95rem}
+.bdel{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:0 15px;font-size:1.5rem;line-height:1}
+.binfo{margin:14px 6px 4px;color:var(--mu);font-size:1.05rem;line-height:1.5}
+.binfo b{font-weight:700}
+.bnone{color:var(--mu);padding:4px 6px 2px;font-size:.95rem}
+.spa{position:absolute;right:7px;bottom:9px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.spa svg{width:16px;height:16px;display:block;animation:spn 1.6s ease-in-out infinite}
+@keyframes spn{0%,100%{transform:translateX(-1px)}50%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.spa svg{animation:none}}
 .bmr{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--bd)}
 .bmr .i{flex:1;cursor:pointer;line-height:1.4}
 .bmr b{color:#d9731a}
@@ -94,7 +111,7 @@ header{position:relative}
 #oha button{flex:1;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:10px;padding:9px;font-size:.95rem}
 #ohFr textarea{width:100%;min-height:7em;margin:0 0 .6em;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}
 .blk,.blk *,#ohHe,#ohHe *,#ohFr .pa,#ohFr .pa *{-webkit-user-select:text;user-select:text}
-.lab,.lamp,.ohb,.tap{-webkit-user-select:none;user-select:none}
+.lab,.lamp,.bmk,.ohb,.tap{-webkit-user-select:none;user-select:none}
 #rrow{display:none;justify-content:flex-end;margin:6px 0 0}
 #rbt{font:inherit;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:14px;border:1px solid var(--ac);background:var(--card);color:var(--ac);line-height:1.2;cursor:pointer}
 #rbt.off{color:var(--mu);border-color:var(--bd);background:transparent;opacity:.55}
@@ -227,7 +244,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <main id="m"><div id="msg">Chargement…</div></main>
 <footer id="bk"><a onclick="exportC()">⬇ Sauvegarder mes notes, corrections et marque-pages</a><a onclick="importC()">⬆ Restaurer</a><a onclick="openZoom()">🔍 Taille du texte</a></footer>
 <div id="pop"><button class="x" onclick="closePop()" aria-label="Fermer">×</button><div class="o"></div><div class="f"></div><textarea id="ed"></textarea><div id="act"><button id="b1"></button><button id="b2"></button></div><small id="nt">Traduction automatique – à vérifier</small></div>
-<div class="bkd" id="bko" onclick="history.back()"></div><div id="oh"><div class="twb"><b id="oht"></b><span class="twi" data-l="fr" title="Français">🇫🇷</span><span class="twi" data-l="en" title="English">🇬🇧</span><span class="twi v" id="ohv" style="display:none" title="Générer les voyelles"><span class="vi"></span></span><span class="twi cp" id="ohcp" title="Copier le texte et la traduction"><span class="cpi"></span></span><span class="twi" id="ohpn" title="Ma note">✒️</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="ohHe"></div><div class="ohp" id="ohFr"></div><div id="oha"><button id="oc1"></button><button id="oc2"></button></div><small id="ohn"></small></div>
+<div class="bkd" id="bko" onclick="history.back()"></div><div id="oh"><div class="twb"><b id="oht"></b><span class="twi" data-l="fr" title="Français">🇫🇷</span><span class="twi" data-l="en" title="English">🇬🇧</span><span class="twi v" id="ohv" style="display:none" title="Générer les voyelles"><span class="vi"></span></span><span class="twi cp" id="ohcp" title="Copier le texte et la traduction"><span class="cpi"></span></span><span class="twi" id="ohbm" title="Marque-page">📌</span><span class="twi" id="ohpn" title="Ma note">✒️</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="ohHe"></div><div class="ohp" id="ohFr"></div><div id="oha"><button id="oc1"></button><button id="oc2"></button></div><small id="ohn"></small></div>
 <div id="bm"><div class="ohh"><b>Marque-pages</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="bml"></div></div>
 <div id="cf"><div class="ohh"><b>⚙ Commentateurs favoris</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="cfc"></div></div>
 <div id="gd"><div class="ohh"><b>Guide rapide · v<span class="gv"></span></b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div id="gdc">
@@ -244,9 +261,9 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <h3>🔁 Chnayim mikra ve’ehad targoum</h3><ul>
 <li>Lire deux fois chaque verset, puis une fois son Targoum. Ce bouton (2ᵉ de l’écran principal) ouvre le bloc du jour avec chaque verset affiché deux fois.</li>
 <li>La seconde lecture est « sèche » : sans numéro, sans commentateurs, sans traduction ni appui.</li>
-<li><b>Marque-page unique</b> : appui long sur le numéro d’un verset (il devient orange). Un appui long sur un autre verset le déplace ; sur le même verset, il le retire. Il est distinct de la liste des marque-pages.</li>
+<li><b>Marque-page unique</b> : touchez 📌 à droite du numéro d’un verset (il s’allume). Toucher 📌 sur un autre verset le déplace ; sur le même verset, il le retire. Il est distinct de la liste « Mes repères ».</li>
 <li>Sans marque-page : bloc du jour. Avec marque-page : le bloc de ce verset, ouvert sur ce verset ; les versets précédents restent accessibles en remontant.</li>
-<li>Dans cette activité : seuls Rachi et les traductions sont disponibles (ni autres commentateurs, ni notes, ni corrections).</li></ul>
+<li>Dans cette activité : seuls Rachi et les traductions sont disponibles (ni autres commentateurs, ni corrections). Le marque-page 📌 et la note ✒️ restent à droite du numéro de verset.</li></ul>
 <h3>📚 Autres commentateurs</h3><ul>
 <li><b>⚙ Commentateurs favoris</b> (en tête de l’écran principal et du Houmach) : choisissez vos favoris, 3 au maximum près du verset (Or HaChaïm, Ramban, Ibn Ezra, Sforno, Kli Yakar, Rashbam, Hizkouni, Baal HaTourim, Torah Temimah) et 3 près de Rachi (Siftei Chakhamim, Gur Aryeh, Mizrachi, Maskil LeDavid). Seuls ceux qui existent pour le verset s’affichent.</li>
 <li><b>Torah Temimah</b> : chaque entrée donne la citation du Talmud ou du midrach avec sa source, puis la note de l’auteur (Baroukh Halévy Epstein) repérée par une lettre, par exemple [ט].</li>
@@ -256,10 +273,10 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <h3>✎ Corriger une traduction</h3><ul>
 <li>Dans la fenêtre d’un commentaire, « ✎ Corriger » permet de modifier le texte. Votre version est conservée. « ↺ Rétablir l’automatique » l’efface.</li></ul>
 <h3>✒️ Notes</h3><ul>
-<li>Touchez la lampe à côté du numéro de verset ou de « Rachi » pour écrire une note. Le stylo ✒️ s’allume quand une note existe.</li></ul>
+<li>Touchez la plume ✒️, à droite du numéro de verset ou de « Rachi » (ou dans la fenêtre d’un commentaire), pour écrire une note. Elle s’allume quand une note existe.</li></ul>
 <h3>📌 Marque-pages</h3><ul>
-<li><b>Appui long sur le numéro du verset</b> ou sur le nom d’un commentateur : ajoute un marque-page (📌).</li>
-<li>La liste (en haut de page ou sur l’écran d’accueil) permet de rejoindre le verset ou de le supprimer avec ✕.</li></ul>
+<li><b>Touchez 📌</b>, à droite du numéro de verset ou de « Rachi » (ou dans la fenêtre d’un commentaire) : il s’allume et le repère est enregistré. Retoucher 📌 le retire.</li>
+<li>La liste (en haut de page ou sur l’écran d’accueil) permet de rejoindre le verset ou de le supprimer avec 🗑️.</li></ul>
 <h3>💾 Vos données</h3><ul>
 <li>Notes, corrections et marque-pages restent sur votre appareil, sans synchronisation.</li>
 <li>En bas de page : <b>Sauvegarder</b> crée un fichier, <b>Restaurer</b> le recharge (pour changer d’appareil, par exemple).</li></ul>
@@ -268,7 +285,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <li>Une connexion internet est nécessaire.</li>
 <li>Certaines parachiot doubles n’ont pas le découpage en 7 blocs.</li></ul>
 </div></div>
-<div class="bkd" id="bkt" onclick="history.back()"></div><div id="tw"><div class="twb"><b id="twt"></b><span class="twi" data-l="fr" title="Français">🇫🇷</span><span class="twi" data-l="en" title="English">🇬🇧</span><span class="twi v" id="twv" style="display:none" title="Générer les voyelles"><span class="vi"></span></span><span class="twi cp" id="twcp" title="Copier le texte et la traduction"><span class="cpi"></span></span><span class="twi" id="twpn" title="Ma note">✒️</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="twHe"></div><div class="ohp" id="twTr"></div><div id="twa"><button id="tw1"></button><button id="tw2"></button></div><small id="twn"></small></div>
+<div class="bkd" id="bkt" onclick="history.back()"></div><div id="tw"><div class="twb"><b id="twt"></b><span class="twi" data-l="fr" title="Français">🇫🇷</span><span class="twi" data-l="en" title="English">🇬🇧</span><span class="twi v" id="twv" style="display:none" title="Générer les voyelles"><span class="vi"></span></span><span class="twi cp" id="twcp" title="Copier le texte et la traduction"><span class="cpi"></span></span><span class="twi" id="twbm" title="Marque-page">📌</span><span class="twi" id="twpn" title="Ma note">✒️</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="twHe"></div><div class="ohp" id="twTr"></div><div id="twa"><button id="tw1"></button><button id="tw2"></button></div><small id="twn"></small></div>
 <button id="zr" onclick="setZ(ZB,false);toast('Retour à '+Math.round(ZB*100)+' %')">🔠 100 %</button>
 <div id="zp"><b>Taille du texte</b><div class="zr"><span>50</span><input type="range" id="zs" min="50" max="150" step="5"><span>150 %</span></div><div class="zv" id="zvv"></div><div class="zb2"><button id="zdef">Revenir à 100 %</button><button id="zok">OK</button></div></div>
 <div class="bkd" id="bkn" onclick="history.back()"></div><div id="nw"><div class="twb"><span class="twi" style="opacity:1" role="button" onclick="openFD()" aria-label="Dossier des notes" title="Dossier des notes">📂</span><b id="nwt">📝 Mes notes personnelles</b><span class="twi" style="opacity:1" role="button" onclick="exportNotes()" aria-label="Exporter les notes" title="Exporter (toutes, ou celles qui sont cochées)">⬇</span><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="ohp" id="nwl"></div></div>
@@ -276,7 +293,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.23 bêta';
+const VERSION='0.24 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -361,7 +378,8 @@ function tg(b){
 }
 function showSplash(){
   SCREEN='splash';scr('Houmach','Version '+VERSION,{welcome:true});
-  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button></div><div class="spt">Touchez l’image pour entrer</div><button class="spb" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button>';
+  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button><span class="spa" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 1.5v13l9-6.5z" fill="#fff"/></svg></span></div><div class="spt">Touchez l’image pour entrer</div><button class="spb" onclick="openBM()">📌 Marque-pages</button><button class="spb" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button>';
+  updBm();
 }
 function showInfos(){
   SCREEN='infos';scr('Crédits, infos, réglages','',{back:true,welcome:true});
@@ -386,8 +404,8 @@ function showInfos(){
    +'<li><span class="pg">⬅️ ➡️</span> bloc précédent ou suivant ; Dim. à Chab. : les sept blocs de la semaine</li>'
    +'<li><span class="pg">🔍</span> taille du texte, de 50 % à 150 %</li>'
    +'<li><span class="pg">🇫🇷 🇬🇧</span> langue des traductions</li>'
-   +'<li><span class="pg">3:7</span> numéro de verset, ou « Rachi » : un appui ouvre la traduction, un appui long pose un marque-page</li>'
-   +'<li><span class="pg">💡</span> ma note sur le verset ou sur Rachi (allumée quand elle existe)</li>'
+   +'<li><span class="pg">3:7</span> numéro de verset, ou « Rachi » : un appui ouvre la traduction</li>'
+   +'<li><span class="pg">📌 ✒️</span> à droite du verset ou de « Rachi » : marque-page et ma note (allumés quand ils existent)</li>'
    +'<li><span class="pg">O.H.</span> S.H., G.A., … : ouvrir un commentateur</li></ul>'
    +'<h3>Dans une fenêtre</h3><ul class="pl">'
    +'<li><span class="pg">🇫🇷 🇬🇧</span> changer la langue de la fenêtre</li>'
@@ -422,8 +440,7 @@ function showHome(){
    +'<button class="hb rel" onclick="go(openWeek)">📖 Paracha de la semaine<small id="wk">Chargement…</small></button>'
    +'<button class="hb rel" onclick="go(openDbl)">🔁 Chnayim mikra ve’ehad targoum<small id="wk2">Chargement…</small></button>'
    +'<button class="hb rel" onclick="go(showBooks)">📚 Houmach<small>Les cinq livres et leurs parachiot</small></button>'
-   +'<button class="hb rel" onclick="openBM()">📌 Marque-pages<small id="bmh"></small></button>'
-   +'<button class="hb rel" onclick="openNW()">📝 Mes notes personnelles<small id="nth"></small></button>';
+      +'<button class="hb rel" onclick="openNW()">📝 Mes notes personnelles<small id="nth"></small></button>';
   wkSub();updBm();updCF();updNotes();
 }
 function wkSub(){
@@ -571,7 +588,7 @@ async function load(i){
           card.dataset[k+'v']=x.v;
         });
         const btn=k=>card.dataset[k]&&card.dataset[k]!='[]'?'<span class="ohb" data-c="'+k+'" title="'+COMM[k].n+'">'+COMM[k].n+'</span>':'';
-        card.innerHTML=DBL?'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span></div>':'<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span><span class="lamp" data-n="nv" title="Ma note sur ce verset">✒️</span>'+FV.map(btn).join('')+'</div>';
+        card.innerHTML='<div class="vn"><span class="tap" data-k="v">'+c+':'+v+'</span>'+(DBL?'':FV.map(btn).join(''))+ico('v','nv')+'</div>';
         card.append(blk('he','',he[v-1]));
         if(DBL){const d2=document.createElement('div');d2.className='blk he sec';d2.textContent=plain(he[v-1]);card.append(d2)}
         const t=ta[v-1];if(t)card.append(blk('ar','Targoum Onkelos (araméen)',t));
@@ -579,7 +596,7 @@ async function load(i){
         if(r.length)card.append(blk('ra','Rachi',r.map(x=>'<p>'+x+'</p>').join('')));
         {let el=null;try{el=JSON.parse(card.dataset.enl||'null')}catch(e){}linkRefs(card.querySelector('.ra'),card.dataset.id,el&&el.length?el:card.dataset.en)}
         linkLaaz(card,LZ);
-        {const row=DBL?null:card.querySelector('.ra .lrow');if(row)row.insertAdjacentHTML('beforeend',FR.map(btn).join(''))}
+        {const row=DBL?null:card.querySelector('.ra .lrow');if(row){const ic=row.querySelector('.ic');if(ic)ic.insertAdjacentHTML('beforebegin',FR.map(btn).join(''));else row.insertAdjacentHTML('beforeend',FR.map(btn).join(''))}}
         out.append(card);
       }
     }
@@ -626,7 +643,7 @@ function plain(h){
 }
 function blk(cls,label,html){
   const d=document.createElement('div');d.className='blk '+cls;
-  if(label)d.innerHTML=cls=='ra'?'<div class="lrow"><span class="lab tap" data-k="ra">'+label+'</span>'+(DBL?'':'<span class="lamp" data-n="nr" title="Ma note sur Rachi">✒️</span>')+'</div>':'<span class="lab">'+label+'</span>';
+  if(label)d.innerHTML=cls=='ra'?'<div class="lrow"><span class="lab tap" data-k="ra">'+label+'</span>'+ico('ra','nr')+'</div>':'<span class="lab">'+label+'</span>';
   const body=new DOMParser().parseFromString('<body>'+(html||''),'text/html').body;
   body.querySelectorAll('sup,i.footnote,script,style,img,iframe').forEach(e=>e.remove());
   body.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>e.removeAttribute(a.name)));
@@ -689,7 +706,7 @@ function showFr(orig,words,fr,note){
 function closePop(){setAct('none');popId++;$('#pop').style.display='none';document.querySelectorAll('.w.hl').forEach(w=>w.classList.remove('hl'))}
 const wordAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest&&e.closest('.w')};
 let LP=0;
-function pressBM(x,y){const el=document.elementFromPoint(x,y),t=el&&el.closest&&el.closest('.tap,.ohb');if(!t||!t.closest('.v'))return false;if(DBL&&t.dataset.k!='v')return false;LP=Date.now();if(DBL)setBMD(t.closest('.v'));else addBM(t.closest('.v'),t.dataset.k||t.dataset.c);return true}
+function pressBM(x,y){return false;const el=document.elementFromPoint(x,y),t=el&&el.closest&&el.closest('.tap,.ohb');if(!t||!t.closest('.v'))return false;if(DBL&&t.dataset.k!='v')return false;LP=Date.now();if(DBL)setBMD(t.closest('.v'));else addBM(t.closest('.v'),t.dataset.k||t.dataset.c);return true}
 function zone(r){
   const ws=[...document.querySelectorAll('.w')].filter(w=>{const b=w.getBoundingClientRect();
     return b.right>r.l&&b.left<r.r&&b.bottom>r.t&&b.top<r.b&&(Math.min(b.right,r.r)-Math.max(b.left,r.l))*(Math.min(b.bottom,r.b)-Math.max(b.top,r.t))>b.width*b.height*.4});
@@ -945,21 +962,50 @@ function setBMD(card){
   const mv=!!s.bmd;s.bmd={id,t:Date.now(),par:PAR.displayValue.en};
   if(put(s)){updBm();toast((mv?'Marque-page déplacé : ':'Marque-page placé : ')+lbl(id)+' · '+parFr(PAR.displayValue.en));navigator.vibrate&&navigator.vibrate(20)}
 }
-function updBm(){
-  const L=store().bm||[];$('#bmc').textContent=L.length;const h=$('#bmh');if(h)h.textContent=L.length?L.length+' enregistré'+(L.length>1?'s':''):'Aucun pour le moment';
-  const bd=store().bmd,ids=new Set(DBL?(bd?[bd.id+'|v']:[]):L.map(bk));
-  document.querySelectorAll('.v').forEach(c=>c.querySelectorAll('.tap,.ohb').forEach(t=>t.classList.toggle('bm',ids.has(c.dataset.id+'|'+(t.dataset.k||t.dataset.c)))));
+function ico(k,n){return '<span class="ic"><span class="bmk" data-k="'+k+'" title="Marque-page">📌</span><span class="lamp" data-n="'+n+'" title="'+(k=='ra'?'Ma note sur Rachi':'Ma note sur ce verset')+'">✒️</span></span>'}
+const cardOf=id=>[...document.querySelectorAll('.v')].find(x=>x.dataset.id==id);
+function bmOn(card,k){
+  if(!card)return false;const s=store(),id=card.dataset.id;
+  if(DBL)return !!(s.bmd&&s.bmd.id==id);
+  return (s.bm||[]).some(b=>bk(b)==id+'|'+(k||'v'));
 }
+function toggleBM(card,k){
+  if(!card||!PAR)return;k=k||'v';
+  if(DBL){setBMD(card);return}
+  const s=store(),id=card.dataset.id,key=id+'|'+k,L=s.bm||[];
+  if(L.some(b=>bk(b)==key)){s.bm=L.filter(b=>bk(b)!=key);if(put(s)){updBm();toast('Marque-page retiré : '+lbl(id)+(k!='v'?' · '+KN[k]:''))}return}
+  addBM(card,k);
+}
+function updBm(){
+  const s=store(),L=s.bm||[];$('#bmc').textContent=L.length;const h=$('#bmh');if(h)h.textContent=L.length+(s.bmd?1:0)?(L.length+(s.bmd?1:0))+' enregistré'+(L.length+(s.bmd?1:0)>1?'s':''):'Aucun pour le moment';
+  const bd=s.bmd,ids=new Set(DBL?(bd?[bd.id+'|v']:[]):L.map(bk));
+  document.querySelectorAll('.v').forEach(c=>{
+    c.querySelectorAll('.ohb').forEach(t=>t.classList.toggle('bm',ids.has(c.dataset.id+'|'+t.dataset.c)));
+    c.querySelectorAll('.bmk').forEach(t=>t.classList.toggle('on',DBL?!!(bd&&bd.id==c.dataset.id):ids.has(c.dataset.id+'|'+t.dataset.k)));
+  });
+  try{updTwPen()}catch(e){}
+}
+function bmdDel2(){const s=store(),id=s.bmd&&s.bmd.id;delete s.bmd;if(put(s)){updBm();wkSub();toast('Marque-page supprimé'+(id?' : '+lbl(id):''));openBM()}}
 function openBM(){
   if($('#bm').style.display!='flex')history.pushState({},'');
-  const L=(store().bm||[]).slice().sort((a,b)=>b.t-a.t),el=$('#bml');
-  el.innerHTML=L.length?'':'<div id="msg">Aucun marque-page.<br>Appui long sur un numéro de verset ou sur le nom d’un commentateur pour en ajouter un.</div>';
+  const s=store(),L=(s.bm||[]).slice().sort((a,b)=>b.t-a.t),el=$('#bml'),bd=s.bmd;
+  el.innerHTML='';
+  const sec=(t,sub)=>{const d=document.createElement('div');d.className='bsec';d.innerHTML='<h3>📌 '+t+'</h3><div class="bsub">'+sub+'</div>';el.append(d)};
+  const row=(html,go,del)=>{const r=document.createElement('div');r.className='brow';r.innerHTML='<div class="bci">'+html+'</div><button class="bdel" aria-label="Supprimer">🗑️</button>';r.querySelector('.bci').onclick=go;r.querySelector('.bdel').onclick=del;el.append(r)};
+  const note=t=>{const d=document.createElement('div');d.className='bnone';d.textContent=t;el.append(d)};
+  sec('Chnayim mikra','Où j’en suis dans le bloc du jour : un seul point d’arrêt');
+  if(bd)row('<b>'+lbl(bd.id)+'</b> <span class="bmu">· '+parFr(bd.par)+'</span>',()=>bmdGo(),bmdDel2);
+  else note('Aucun point d’arrêt pour le moment.');
+  if(WEEK){
+    const inW=bd&&refHas(WEEK.item.ref,bd.id),d=document.createElement('div');d.className='binfo';
+    d.innerHTML='Paracha de la semaine : <b>'+parFr(WEEK.item.displayValue.en)+'</b>'+(bd?'<br><b>'+(inW?'Point d’arrêt dans cette paracha':'Point d’arrêt dans une autre paracha')+'</b>':'');
+    el.append(d);
+  }
+  sec('Mes repères','Versets et commentaires, du plus récent au plus ancien');
+  if(!L.length)note('Aucun repère. Touchez 📌 à droite d’un verset, de « Rachi » ou dans la fenêtre d’un commentaire.');
   L.forEach(b=>{
-    const r=document.createElement('div');r.className='bmr';const kn=KN[b.k||'v'];
-    r.innerHTML='<div class="i"><b>'+b.id.match(/\d+:\d+$/)[0]+'</b>'+(kn?' · '+kn:'')+' — '+bookFr(b.id)+' · '+parFr(b.par)+'<small>'+fmtDate(b.t)+'</small></div><button aria-label="Supprimer">✕</button>';
-    r.querySelector('.i').onclick=()=>goBM(b);
-    r.querySelector('button').onclick=()=>{const s=store();s.bm=(s.bm||[]).filter(x=>bk(x)!=bk(b));if(put(s)){updBm();openBM()}};
-    el.append(r);
+    const kn=KN[b.k||'v'];
+    row('<b>'+lbl(b.id)+'</b>'+(kn?' · '+kn:'')+' <span class="bmu">· '+parFr(b.par)+'</span>',()=>goBM(b),()=>{const s2=store();s2.bm=(s2.bm||[]).filter(x=>bk(x)!=bk(b));if(put(s2)){updBm();openBM()}});
   });
   $('#bm').style.display='flex';
 }
@@ -990,6 +1036,7 @@ document.addEventListener('click',e=>{
   if(Date.now()-LP<800)return;
   const lz=e.target.closest('.lz');if(lz&&!String(getSelection()).trim()){showLaaz(lz);return}
   const rf=e.target.closest('.rf');if(rf&&rf.dataset.ref&&!String(getSelection()).trim()){openRef(rf.dataset.ref);return}
+  const bmk=e.target.closest('.bmk');if(bmk){const c0=bmk.closest('.v');if(c0)toggleBM(c0,bmk.dataset.k);return}
   const oh=e.target.closest('.ohb');if(oh){openOH(oh.closest('.v'),oh.dataset.c);return}
   const l=e.target.closest('.lamp');if(l){note(l.closest('.v'),l.dataset.n);return}
   const t=e.target.closest('.tap');
@@ -1173,7 +1220,9 @@ async function openRef(ref){
 /* ---------- Fenêtre de traduction à la demande ---------- */
 let TW=null;
 const twKey=()=>TW&&((TW.kind=='ra'?'nr:':'nv:')+TW.id);
-function updTwPen(){const e=$('#twpn');if(e)e.classList.toggle('on',!!(TW&&store()[twKey()]));const o=$('#ohpn');if(o)o.classList.toggle('on',!!(OHC&&store()['n'+OHC.K+':'+OHC.card.dataset.id]))}
+function updTwPen(){const e=$('#twpn');if(e)e.classList.toggle('on',!!(TW&&store()[twKey()]));const o=$('#ohpn');if(o)o.classList.toggle('on',!!(OHC&&store()['n'+OHC.K+':'+OHC.card.dataset.id]));
+  const tb=$('#twbm');if(tb)tb.classList.toggle('on',!!(TW&&bmOn(TW.card||cardOf(TW.id),TW.kind=='ra'?'ra':'v')));
+  const ob=$('#ohbm');if(ob)ob.classList.toggle('on',!!(OHC&&bmOn(OHC.card,OHC.K)))}
 function openTW(o){
   if($('#tw').style.display!='flex')history.pushState({},'');
   closePop();
@@ -1258,6 +1307,8 @@ $('#ohcp').onclick=()=>{
   const tx=ta.length?ta.map(t=>t.value).join('\n\n'):OHC.texts.filter(Boolean).join('\n\n');
   copyText($('#oht').textContent+'\n\n'+he+'\n\n'+tx);
 };
+$('#twbm').onclick=()=>{if(!TW)return;const c=TW.card||cardOf(TW.id);if(c)toggleBM(c,TW.kind=='ra'?'ra':'v')};
+$('#ohbm').onclick=()=>{if(OHC)toggleBM(OHC.card,OHC.K)};
 $('#ohpn').onclick=()=>{if(OHC)note({dataset:{id:OHC.card.dataset.id}},'n'+OHC.K)};
 /* ---------- Vocalisation automatique (Dicta) ---------- */
 const hasNikud=t=>{const L=(t.match(/[\u05D0-\u05EA]/g)||[]).length,V=(t.match(/[\u05B1-\u05BB]/g)||[]).length;return L>0&&V>=L*.15};
@@ -1456,7 +1507,7 @@ function updNotes(){const e=$('#nth');if(e){const n=allNotes().length;e.textCont
 function setNtDate(d,t,last){d.querySelector('small').textContent=[last?'Dernière note':'',t?fmtDate(t):''].filter(Boolean).join(' · ')}
 function drawNW(){
   const L=allNotes(),el=$('#nwl');el.innerHTML='';
-  if(!L.length){el.innerHTML='<div id="msg">Aucune note pour le moment.<br>Touchez 💡 ou ✒️ pour en écrire une.</div>';return}
+  if(!L.length){el.innerHTML='<div id="msg">Aucune note pour le moment.<br>Touchez ✒️ pour en écrire une.</div>';return}
   let last=L[0];L.forEach(n=>{if(n.t>=last.t)last=n});
   const h=document.createElement('div');h.className='nwh';h.textContent='Classées dans l’ordre du Houmach. Toute modification est enregistrée automatiquement. Cochez des notes pour n’exporter que celles-là (⬇).';el.append(h);
   L.forEach(n=>{
