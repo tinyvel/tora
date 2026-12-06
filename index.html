@@ -134,6 +134,8 @@ header{position:relative}
 .spi{margin:16px 0 8px;padding:6px 14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;font-size:.82rem;line-height:1.5;color:var(--tx);-webkit-user-select:text;user-select:text}
 .spi h4{margin:.8em 0 .2em;color:var(--ac);font-size:.9rem}
 .spi p{margin:0 0 .4em}
+.spb{display:block;width:max-content;max-width:92%;margin:20px auto 8px;padding:12px 22px;font:inherit;font-size:1rem;font-weight:700;text-align:center;color:var(--ac);background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--bd);border-radius:14px;box-shadow:0 4px 0 var(--bd),0 6px 10px rgba(0,0,0,.28);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.spb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd),0 2px 4px rgba(0,0,0,.25)}
 .spt{text-align:center;color:var(--mu);font-size:.95rem;margin-top:18px}
 :root{--vi:url(data:image/png;base64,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)}
 .vi{display:block;width:.95rem;height:1.6rem;background:currentColor;-webkit-mask:var(--vi) center/contain no-repeat;mask:var(--vi) center/contain no-repeat}
@@ -274,7 +276,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.22 bêta';
+const VERSION='0.23 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -359,7 +361,7 @@ function tg(b){
 }
 function showSplash(){
   SCREEN='splash';scr('Houmach','Version '+VERSION,{welcome:true});
-  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button></div><div class="spt">Touchez l’image pour entrer</div><button class="spi" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button>';
+  $('#m').innerHTML='<div class="splw"><button class="spl" onclick="go(showHome)" aria-label="Entrer"><img alt="" src="'+SPLASH+'"></button></div><div class="spt">Touchez l’image pour entrer</div><button class="spb" onclick="go(showInfos)">ℹ️ Crédits, infos, réglages</button>';
 }
 function showInfos(){
   SCREEN='infos';scr('Crédits, infos, réglages','',{back:true,welcome:true});
@@ -1151,7 +1153,7 @@ function showLaaz(el){
   popId++;const p=$('#pop'),o=p.querySelector('.o');
   o.textContent=e.o;o.style.direction='ltr';o.style.fontStyle='italic';
   p.querySelector('.f').textContent=e.f;
-  $('#nt').textContent='Vieux français · la\u2019az '+e.h+' · mot commenté : '+e.l+(e.n?'\n'+e.n:'')+'\nSource : M. Catane, Otzar La\u2019azei Rashi (via Sefaria). Traduction française à vérifier.';
+  $('#nt').textContent='Vieux français · la\u2019az '+e.h+' · mot commenté : '+e.l+(e.n?'\n'+e.n:'')+'\nTraduction française à vérifier.';
   p.style.display='block';
 }
 const REFC={};
