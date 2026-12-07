@@ -293,7 +293,7 @@ main,#twHe,#twTr,#ohHe,#ohFr,#nwl,#pop .o,#pop .f{zoom:var(--z,1)}
 <div class="bkd" id="bkf" onclick="history.back()"></div><div id="fd"><div class="twb"><b>📂 Dossier des notes</b><button class="x" onclick="history.back()" aria-label="Fermer">×</button></div><div class="fsui" id="fdu"></div></div>
 <div id="toast"></div>
 <script>
-const VERSION='0.25 bêta';
+const VERSION='0.26 bêta';
 const COMM={
  oh:{n:'Or HaChaïm',g:'v',t:(b,c)=>'Or HaChaim on '+b+' '+c},
  rm:{n:'Ramban',g:'v',t:(b,c)=>'Ramban on '+b+' '+c},
@@ -678,8 +678,18 @@ async function tr1(s,sl,tl){
     return rs.join(' ');
   }
 }
+const GEM={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+function gemVal(w){
+  if(w=='טו')return 15;if(w=='טז')return 16;
+  if(!w||w=='יה'||w=='יו')return 0;
+  let t=0,prev=1e9,tens=0,ones=0;
+  for(const c of w){const v=GEM[c];if(!v||v>prev)return 0;if(v<10)ones++;else if(v<100)tens++;if(tens>1||ones>1)return 0;prev=v;t+=v}
+  return t;
+}
+/* [לו] (numéro de note, ex. Torah Temimah) → [36] : sinon le traducteur lit le mot « lui » */
+const numBr=t=>t.replace(/\[([א-ת"״'׳]{1,6})\]/g,(m,w)=>{const n=gemVal(w.replace(/["״'׳]/g,''));return n?'['+n+']':m});
 async function tr(s,sl,tl){
-  tl=tl||TL();s=clean(s);if(sl=='en'&&tl=='en')return s;const ck=(sl||'')+'|'+(tl||'')+'|'+s;if(cache[ck])return cache[ck];
+  tl=tl||TL();s=clean(s);if(sl!='en')s=numBr(s);if(sl=='en'&&tl=='en')return s;const ck=(sl||'')+'|'+(tl||'')+'|'+s;if(cache[ck])return cache[ck];
   const parts=[];
   for(const l of s.split('\n')){let c='';for(const w of l.split(' ')){if((c+' '+w).length>1200){parts.push(c);c=w}else c=c?c+' '+w:w}if(c)parts.push(c)}
   return cache[ck]=(await Promise.all(parts.map(x=>tr1(x,sl,tl)))).join('\n');
