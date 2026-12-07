@@ -1,0 +1,38 @@
+# Lexique d'abréviations hébraïques, appliqué avant la traduction automatique.
+# Une ligne par abréviation :  abréviation = développement en hébreu
+# Les lignes vides et celles qui commencent par # sont ignorées. Un préfixe ו, ב, ה, ל, כ, מ ou ש collé à l'abréviation est géré tout seul.
+# Si ce fichier est présent, il remplace la liste intégrée à l'appli : gardez-y toutes les entrées voulues.
+
+צ"ע = צריך עיון
+עי"ש = עיין שם
+עיי"ש = עיין שם
+ע"ש = עיין שם
+עי' = עיין
+ע"ע = עיין עוד
+כו' = כולי
+וכו' = וכולי
+כד' = כדומה
+וגו' = וגומר
+ז"ל = זכרונו לברכה
+ע"כ = עד כאן
+עכ"ל = עד כאן לשונו
+א"כ = אם כן
+ה"נ = הכי נמי
+ה"ה = הוא הדין
+א"ת = אם תאמר
+ד"ה = דיבור המתחיל
+ע"ד = על דרך
+ע"י = על ידי
+ע"פ = על פי
+כנ"ל = כנזכר לעיל
+מ"ט = מאי טעמא
+מ"ד = מאן דאמר
+ס"ל = סבירא ליה
+ל"ק = לא קשיא
+ק"ו = קל וחומר
+ג"ש = גזירה שוה
+מנ"ל = מנא לן
+פי' = פירוש
+ש"מ = שמע מינה
+ה"ק = הכי קאמר
+ת"ר = תנו רבנן
